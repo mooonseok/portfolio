@@ -54,6 +54,12 @@ git config core.hooksPath .githooks
 pnpm dev --port 3100
 ```
 
+Git 훅은 커밋 제목에 한글이 포함됐는지, 본문에 `- `로 시작하는 항목이 3~5개인지
+검사합니다. Codex에서 편집한 파일을 Prettier로 자동 정리하려면 새로 추가되거나
+변경된 [훅](.codex/hooks.json)을 Codex CLI의
+[`/hooks`](https://learn.chatgpt.com/docs/hooks)에서 검토하고 신뢰하도록
+설정하세요.
+
 [http://localhost:3100](http://localhost:3100)에서 확인합니다. 작업 현황을
 GitHub에서 받아 오려면 `.env.local`에 아래 값을 넣습니다. 비워 두면
 `src/content/activity-snapshot.ts`의 기록을 사용합니다. 화면에는 기준일과 조회
@@ -121,6 +127,7 @@ pnpm check:perf         # 경로별 첫 로딩 JS 크기 예산 검사
 | [public/images](public/images/)                                  | 개념 이미지와 편집기 그림                  |
 | [scripts](scripts/)                                              | 테스트와 검증 도구                         |
 | [.claude](.claude/)                                              | 에이전트 설정·진행표·검토 에이전트         |
+| [.codex](.codex/)                                                | Codex 에이전트 설정과 자동 서식 훅         |
 | [.githooks](.githooks/)                                          | 커밋 메시지 검사 훅                        |
 
 프로젝트의 기본 정보는 `<slug>.ts`, 상세 본문은 `<slug>-case.ts`에서 수정합니다.
@@ -137,16 +144,16 @@ pnpm check:perf         # 경로별 첫 로딩 JS 크기 예산 검사
 
 ## 관련 문서
 
-디자인·개발의 공통 하네스·그래프·수정 루프는 사용자 전역
-`~/.agents/skills/engineering-workflow/SKILL.md`에서 읽습니다. 전역 Codex 지침이
-이 스킬을 연결하며, 프로젝트의 `pf-*` 진행표는 Next.js·pnpm·계층 구조·G1~G4와
-검사 조건을 제공합니다. 다른 프로젝트는 해당 저장소의 AGENTS.md에 기술 스택,
-검사 명령, 파일 소유권, 서버 자원, 디자인·완료 기준을 연결합니다.
+디자인·개발의 공통 절차는 `~/.agents/skills/engineering-workflow/SKILL.md`에서
+읽습니다. 전역 스킬이 없으면
+[저장소 사본](.claude/skills/engineering-workflow/SKILL.md)과 같은 폴더의
+`references/`를 사용합니다. 프로젝트별 기술·검증 기준은 [AGENTS.md](AGENTS.md)와
+`pf-*` 진행표를 우선합니다.
 
-Codex 진행표는 `.agents/skills/pf-*`에서 `.claude/skills/pf-*` 원본을 가리키는
-심볼릭 링크로 공유합니다. 담당 설정은 `.codex/agents/*.toml`과
-`.claude/agents/*.md`에 있습니다. 공통 스킬이 없는 환경에서도 AGENTS.md §7과
-로컬 진행표로 작업할 수 있습니다. 실행 상태·검사 근거는 레포 밖에 기록합니다.
+Codex의 `.agents/skills/` 아래 `engineering-workflow`와 `pf-*`는
+`.claude/skills/`의 해당 폴더를 가리키는 상대 경로 심볼릭 링크입니다. 담당
+설정은 `.codex/agents/*.toml`과 `.claude/agents/*.md`에 있습니다. 실행 상태·검사
+근거는 레포 밖에 기록합니다.
 
 Unslop은 프로토타입의 G2 뒤 화면을 보완하고, 영향받은 G2와 독립 G3 검토로
 이어집니다. 승인된 제품·모션 사양을 우선하며 같은 산출물의 수정 횟수를
