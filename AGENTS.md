@@ -159,3 +159,6 @@ Codex는 `.agents/skills/`와 `.codex/agents/`, Claude Code는 `.claude/skills/`
 - `.claude/settings.json`은 커밋·PR 서명을 끄고, 파일을 고칠 때마다 Prettier를
   실행합니다. 개인 설정은 `.claude/settings.local.json`에 두며 레포에 올리지
   않습니다.
+- Codex에서는 `.codex/hooks.json`의 `PostToolUse` 훅이 패치로 추가·수정·이동한
+  저장소 안의 파일에 Prettier를 실행합니다. 새 훅이나 변경된 훅은 Codex CLI의
+  `/hooks`에서 검토하고 신뢰해야 실행됩니다.

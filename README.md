@@ -55,7 +55,10 @@ pnpm dev --port 3100
 ```
 
 Git 훅은 커밋 제목에 한글이 포함됐는지, 본문에 `- `로 시작하는 항목이 3~5개인지
-검사합니다.
+검사합니다. Codex에서 편집한 파일을 Prettier로 자동 정리하려면 새로 추가되거나
+변경된 [훅](.codex/hooks.json)을 Codex CLI의
+[`/hooks`](https://learn.chatgpt.com/docs/hooks)에서 검토하고 신뢰하도록
+설정하세요.
 
 [http://localhost:3100](http://localhost:3100)에서 확인합니다. 작업 현황을
 GitHub에서 받아 오려면 `.env.local`에 아래 값을 넣습니다. 비워 두면
@@ -124,6 +127,7 @@ pnpm check:perf         # 경로별 첫 로딩 JS 크기 예산 검사
 | [public/images](public/images/)                                  | 개념 이미지와 편집기 그림                  |
 | [scripts](scripts/)                                              | 테스트와 검증 도구                         |
 | [.claude](.claude/)                                              | 에이전트 설정·진행표·검토 에이전트         |
+| [.codex](.codex/)                                                | Codex 에이전트 설정과 자동 서식 훅         |
 | [.githooks](.githooks/)                                          | 커밋 메시지 검사 훅                        |
 
 프로젝트의 기본 정보는 `<slug>.ts`, 상세 본문은 `<slug>-case.ts`에서 수정합니다.

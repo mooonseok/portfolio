@@ -25,8 +25,10 @@ it is no longer used. `next.config.ts` pins `outputFileTracingRoot` to this
 directory so a lockfile in a parent folder cannot be inferred as the workspace
 root.
 
-Claude Code runs Prettier automatically after every file edit
-(`.claude/settings.json`, PostToolUse hook `.claude/hooks/format-file.mjs`).
+Claude Code는 `.claude/settings.json`의 편집 후 훅으로
+`.claude/hooks/format-file.mjs`를 실행합니다. Codex는 `.codex/hooks.json`의
+`PostToolUse` 훅으로 `apply_patch` 후 `.codex/hooks/format-file.mjs`를 실행해
+저장소 안에서 편집한 파일에 Prettier를 적용합니다.
 
 `git config core.hooksPath .githooks`로 활성화한 `.githooks/commit-msg`는
 `scripts/harness/commit-message.mjs`의 규칙에 따라 제목의 한글 포함 여부와 본문
