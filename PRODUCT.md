@@ -46,7 +46,7 @@ Farm, IndianBob, Emosave)의 서비스와 담당 범위를 훑고, 프로젝트�
   홈(작업 현황), `portfolio`(이력), `work/[slug]` 5개, `ai`(AI 활용 방식),
   `api/github-webhook`, not-found다.
 - 경력 구성: 랩이오사(2021.09–2025.09, 분저장·인디언밥 외주), 아그리코어
-  (2025.10–재직 중, FarmFam+·APC·Smart Farm).
+  (2025.10–2026.10.31, FarmFam+·APC·Smart Farm).
 - 배포는 Vercel로 할 예정이다. 공식 공개 URL(canonical origin)은 아직 확정되지
   않았고, 메타데이터는 빌드 시 `SITE_URL` / `SITE_INDEXABLE`로 정한다.
 - 연락처: `mspark9696@naver.com`, GitHub 프로필 `https://github.com/mooonseok`
