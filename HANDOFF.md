@@ -407,10 +407,11 @@ deployment. The LED control experiment remains a separate scope.
    output before release; fixture URLs are not deployment destinations.
 9. **검증 실행 환경**. 현재 저장소에는 `.github/workflows/verify.yml`이
    없습니다. AGENTS.md §5의 검사는 로컬에서 실행하고 현재 변경 버전에 대한
-   결과를 기록합니다. 공통 작업 흐름은 사용자 전역 `engineering-workflow`,
-   프로젝트별 조건은 `pf-*` 진행표가 제공합니다. Codex의 `.agents/skills/pf-*`는
-   `.claude/skills/pf-*` 원본을 가리킵니다. 빌드·검증 서버는 QA가 관리하고 독립
-   검토 완료 후 정리합니다. 요청별 경로와 수정 한도는 AGENTS.md §7을 봅니다.
+   결과를 기록합니다. 사용자 전역 `engineering-workflow`가 없으면
+   [저장소의 공통 스킬](.claude/skills/engineering-workflow/SKILL.md)과
+   `references/`를 사용합니다. 프로젝트별 조건은 `pf-*` 진행표를 따릅니다.
+   빌드·검증 서버는 QA가 관리하고 독립 검토 완료 후 정리합니다. 요청별 경로와
+   수정 한도는 AGENTS.md §7을 봅니다.
 
 ## 8. 화면 검증
 
