@@ -27,9 +27,10 @@ root.
 
 Claude Code runs Prettier automatically after every file edit
 (`.claude/settings.json`, PostToolUse hook `.claude/hooks/format-file.mjs`).
-Commit messages are checked by `.githooks/commit-msg`
-(`git config core.hooksPath .githooks`, rules in
-`scripts/harness/commit-message.mjs`).
+
+`git config core.hooksPath .githooks`로 활성화한 `.githooks/commit-msg`는
+`scripts/harness/commit-message.mjs`의 규칙에 따라 제목의 한글 포함 여부와 본문
+항목 수(3~5개) 등을 검사합니다.
 
 ---
 

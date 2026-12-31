@@ -54,6 +54,9 @@ git config core.hooksPath .githooks
 pnpm dev --port 3100
 ```
 
+Git 훅은 커밋 제목에 한글이 포함됐는지, 본문에 `- `로 시작하는 항목이 3~5개인지
+검사합니다.
+
 [http://localhost:3100](http://localhost:3100)에서 확인합니다. 작업 현황을
 GitHub에서 받아 오려면 `.env.local`에 아래 값을 넣습니다. 비워 두면
 `src/content/activity-snapshot.ts`의 기록을 사용합니다. 화면에는 기준일과 조회
