@@ -1,0 +1,158 @@
+@media (max-width: 1050px) {
+  [data-story-root] {
+    --page-pad: 5vw;
+  }
+  :where([data-story-root]) #story-front {
+    grid-template-columns: 46fr 54fr;
+  }
+  :where([data-story-root]) .reader-title {
+    padding-inline: 5vw;
+  }
+  :where([data-story-root]) .reader-baseline {
+    left: 5vw;
+    right: 4vw;
+  }
+  :where([data-story-root]) #story-stage {
+    grid-template-columns: 39fr 61fr;
+    gap: 4vw;
+  }
+  :where([data-story-root]) .scope-layout {
+    grid-template-columns: 34fr 66fr;
+  }
+}
+@media (max-aspect-ratio: 4/5), (max-width: 760px) {
+  [data-story-root] {
+    --casebar: 60px;
+    --page-pad: 6vw;
+  }
+  :where([data-story-root]) [data-story-bar] {
+    padding: 0 var(--page-pad);
+    gap: 12px;
+    background: linear-gradient(#090909a8, transparent);
+  }
+  :where([data-story-root]) [data-story-bar] [role='navigation'] {
+    gap: clamp(13px, 4vw, 32px);
+  }
+  :where([data-story-root]) [data-story-bar] [role='navigation'] button {
+    font-size: 13px;
+    color: #e1dfd9;
+    text-shadow: 0 0 6px #000;
+  }
+  :where([data-story-root])
+    [data-story-bar]
+    [role='navigation']
+    button[aria-current] {
+    color: white;
+  }
+  :where([data-story-root]) [data-story-bar] [data-exit] {
+    font-size: 15px;
+    gap: 6px;
+  }
+  :where([data-story-root]) [data-story-bar] [data-exit] svg {
+    width: 19px;
+  }
+  :where([data-story-root]) .case-moon {
+    display: none;
+  }
+  :where([data-story-root]) #story-front {
+    grid-template-columns: 100%;
+    grid-template-rows: 43svh minmax(0, 1fr);
+  }
+  :where([data-story-root]) #story-title[data-other] {
+    font-size: min(var(--mobile-size), 12.2svh);
+  }
+  :where([data-story-root]) .reader-title {
+    padding: clamp(26px, 4svh, 58px) var(--page-pad) clamp(86px, 10svh, 114px);
+    justify-content: center;
+  }
+  :where([data-story-root]) .reader-baseline {
+    left: var(--page-pad);
+    right: var(--page-pad);
+    bottom: clamp(18px, 2.5svh, 40px);
+  }
+  :where([data-story-root]) .reader-baseline span,
+  :where([data-story-root]) .byline {
+    font-size: clamp(13px, 2vw, 18px);
+    gap: 1em;
+  }
+  :where([data-story-root]) #story-title {
+    font-size: min(30vw, 14svh);
+    margin: 0.12em 0 0.15em -0.038em;
+  }
+  [data-story-root] .reader-title h2 {
+    font-size: clamp(22px, 4.2vw, 34px);
+  }
+  :where([data-story-root]) .reader-title p {
+    margin-top: 0.75em;
+    line-height: 1.55;
+    font-size: clamp(15px, 2.35vw, 20px);
+    max-width: 30em;
+  }
+  :where([data-story-root]) #story-scope {
+    padding-top: 9svh;
+  }
+  :where([data-story-root]) .scope-layout {
+    display: block;
+    margin-bottom: 7svh;
+  }
+  :where([data-story-root]) .scope-title {
+    position: static;
+    margin-bottom: 4svh;
+  }
+  :where([data-story-root]) :is(.scope-title, .lab-head) h2 {
+    font-size: clamp(36px, 6.8vw, 55px);
+  }
+  :where([data-story-root]) .scope-rows .row-name {
+    font-size: clamp(21px, 3.7vw, 31px);
+  }
+  :where([data-story-root]) .scope-rows .row-copy {
+    font-size: clamp(15px, 2.35vw, 20px);
+  }
+  :where([data-story-root]) .scope-rows button {
+    gap: 16px;
+  }
+  :where([data-story-root]) .reader-panorama {
+    height: 38svh;
+    margin: 0;
+  }
+  :where([data-story-root]) #story-lab {
+    padding-block: 8svh;
+    min-height: 0;
+  }
+  :where([data-story-root]) .lab-head {
+    display: block;
+    padding-bottom: 0;
+  }
+  :where([data-story-root]) .lab-tabs {
+    margin-top: 2.4svh;
+    gap: 6vw;
+  }
+  :where([data-story-root]) .lab-tabs .indicator {
+    bottom: -1px;
+  }
+  :where([data-story-root]) .lab-tabs button {
+    font-size: clamp(15px, 2.35vw, 20px);
+    height: 50px;
+  }
+  :where([data-story-root]) #story-stage {
+    grid-template-columns: 100%;
+    padding-top: 4svh;
+    gap: 24px;
+  }
+  :where([data-story-root]) .lab-text {
+    padding: 0;
+  }
+  :where([data-story-root]) .lab-text h3 {
+    font-size: clamp(28px, 5vw, 36px);
+  }
+  :where([data-story-root]) .lab-text > p {
+    margin: 0.9em 0 0.35em;
+    max-width: 31em;
+  }
+  :where([data-story-root]) .reader-demo {
+    padding: clamp(16px, 4.6vw, 28px);
+  }
+  :where([data-story-root]) .reader-foot {
+    padding: 3.2svh 0;
+  }
+}

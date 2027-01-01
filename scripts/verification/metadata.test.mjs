@@ -36,6 +36,12 @@ const pages = [
     description: site.headline,
   },
   {
+    path: '/portfolio',
+    file: 'portfolio.html',
+    title: `이력 — ${site.name}`,
+    description: site.headline,
+  },
+  {
     path: '/ai',
     file: 'ai.html',
     title: `${aiPractice.title} · Park Moonseok`,

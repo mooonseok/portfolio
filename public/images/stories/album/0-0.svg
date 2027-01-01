@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="210" viewBox="0 0 380 210" role="img" aria-label="따로 흩어진 풍경 사진 네 장">
+<g stroke="none" fill="#f3ecdc" stroke-linejoin="round" stroke-linecap="round" font-family="Pretendard Variable, Pretendard, Arial, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<g transform="translate(25 29) scale(1.12) rotate(-10 50 34)">
+<rect x="-5" y="-5" width="110" height="87" fill="#efe6d4" rx="1.5" stroke="#201d18" stroke-width="1"/>
+<rect x="0" y="0" width="100" height="68" fill="#bdcecc" rx="0" stroke="none" stroke-width="1"/>
+<circle cx="72" cy="19" r="10" fill="#ffdeb0" stroke="none" stroke-width="1"/>
+<path d="M0 44L21 21L43 44L70 28L100 45V68H0Z" stroke="none" fill="#829f99" stroke-width="1.4" />
+<path d="M0 35L30 45L56 22L85 42L100 37V68H0Z" stroke="none" fill="#567b75" stroke-width="1.4" />
+<rect x="0" y="46" width="100" height="22" fill="#3b686d" rx="0" stroke="none" stroke-width="1"/>
+<path d="M32 50h31m-44 5h26m26 4h17m-40 2h20" stroke="#ded5b3" fill="none" stroke-width="1.1" />
+<path d="M62 46l13-18v18zM78 46V34l9 12zM59 48h31l-6 5H64Z" stroke="none" fill="#f9ead2" stroke-width="1.4" />
+</g>
+<g transform="translate(221 27) scale(1.12) rotate(7 50 34)">
+<rect x="-5" y="-5" width="110" height="87" fill="#efe6d4" rx="1.5" stroke="#201d18" stroke-width="1"/>
+<rect x="0" y="0" width="100" height="68" fill="#292f41" rx="0" stroke="none" stroke-width="1"/>
+<circle cx="25" cy="19" r="10" fill="#f4ead0" stroke="none" stroke-width="1"/>
+<circle cx="30" cy="15" r="8" fill="#292f41" stroke="none" stroke-width="1"/>
+<path d="M51 10v5m-2.5-2.5h5M84 19v6m-3-3h6" stroke="#fef1ce" fill="none" stroke-width="1.4" />
+<path d="M0 44L21 21L43 44L70 28L100 45V68H0Z" stroke="none" fill="#536274" stroke-width="1.4" />
+<path d="M0 35L30 45L56 22L85 42L100 37V68H0Z" stroke="none" fill="#1d3342" stroke-width="1.4" />
+<rect x="0" y="46" width="100" height="22" fill="#40566a" rx="0" stroke="none" stroke-width="1"/>
+<path d="M32 50h31m-44 5h26m26 4h17m-40 2h20" stroke="#ded5b3" fill="none" stroke-width="1.1" />
+</g>
+<g transform="translate(145 105) scale(1.12) rotate(-4 50 34)">
+<rect x="-5" y="-5" width="110" height="87" fill="#efe6d4" rx="1.5" stroke="#201d18" stroke-width="1"/>
+<rect x="0" y="0" width="100" height="68" fill="#d99f82" rx="0" stroke="none" stroke-width="1"/>
+<circle cx="43" cy="19" r="10" fill="#ffdeb0" stroke="none" stroke-width="1"/>
+<path d="M0 44L21 21L43 44L70 28L100 45V68H0Z" stroke="none" fill="#bf8160" stroke-width="1.4" />
+<path d="M0 35L30 45L56 22L85 42L100 37V68H0Z" stroke="none" fill="#714038" stroke-width="1.4" />
+<rect x="0" y="46" width="100" height="22" fill="#a15f51" rx="0" stroke="none" stroke-width="1"/>
+<path d="M32 50h31m-44 5h26m26 4h17m-40 2h20" stroke="#ded5b3" fill="none" stroke-width="1.1" />
+</g>
+<g transform="translate(60 87) scale(1.12) rotate(9 50 34)">
+<rect x="-5" y="-5" width="110" height="87" fill="#efe6d4" rx="1.5" stroke="#201d18" stroke-width="1"/>
+<rect x="0" y="0" width="100" height="68" fill="#999e86" rx="0" stroke="none" stroke-width="1"/>
+<circle cx="68" cy="19" r="10" fill="#ffdeb0" stroke="none" stroke-width="1"/>
+<path d="M0 44L21 21L43 44L70 28L100 45V68H0Z" stroke="none" fill="#75846d" stroke-width="1.4" />
+<path d="M0 35L30 45L56 22L85 42L100 37V68H0Z" stroke="none" fill="#334940" stroke-width="1.4" />
+<rect x="0" y="46" width="100" height="22" fill="#496157" rx="0" stroke="none" stroke-width="1"/>
+<path d="M7 60l9-31 9 31zM21 63l13-41 13 41zM64 62l10-30 11 30Z" stroke="none" fill="#1e352a" stroke-width="1.4" />
+</g>
+<path d="M295 167h50m-9-9 9 9-9 9" stroke="#e5c68b" fill="none" stroke-width="1.75" />
+</g>
+</svg>

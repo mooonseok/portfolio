@@ -1,0 +1,55 @@
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ribbon {
+  position: absolute;
+  z-index: -1;
+  width: 135vw;
+  height: auto;
+  left: -16vw;
+  bottom: 0;
+  transform: translateY(12%) rotate(16deg);
+  transform-origin: bottom center;
+  opacity: 0.69;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(to top, #000 0%, #000 12%, transparent 33%);
+  pointer-events: none;
+}
+.handles {
+  --icon-size: clamp(56px, min(8.6vw, 14svh), 132px);
+  display: flex;
+  align-items: center;
+  gap: clamp(26px, 4vw, 78px);
+  margin-bottom: 5svh;
+}
+.handles a {
+  width: calc(var(--icon-size) + 16px);
+  aspect-ratio: 1;
+  color: var(--cream);
+  border-radius: 12%;
+  transition: color 160ms ease;
+}
+.handles svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  transition: transform 160ms var(--ease);
+}
+.handles a:focus-visible {
+  color: var(--accent);
+}
+.handles a:active svg {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .handles a:hover {
+    color: #f4d39f;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .ribbon {
+    width: 160vw;
+    transform: translateY(5%) rotate(12deg);
+  }
+}

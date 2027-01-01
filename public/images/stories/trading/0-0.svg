@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="210" viewBox="0 0 380 210" role="img" aria-label="가상 시세 그래프의 첫 시점">
+<g stroke="none" fill="#eee1c2" stroke-linecap="round" stroke-linejoin="round" font-family="Pretendard Variable, Pretendard, Arial, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<text x="20" y="27" fill="#eee1c2" font-size="17" font-weight="580" text-anchor="start" letter-spacing="-.4">가상 시세</text>
+<text x="360" y="27" fill="#a7a49c" font-size="16" font-weight="500" text-anchor="end" letter-spacing="-.4">시작 전</text>
+<path d="M20 49h340" fill="none" stroke="#403f39" stroke-width="1" stroke-dasharray="2 5"/>
+<path d="M20 78h340" fill="none" stroke="#403f39" stroke-width="1" stroke-dasharray="2 5"/>
+<path d="M20 107h340" fill="none" stroke="#403f39" stroke-width="1" stroke-dasharray="2 5"/>
+<path d="M20 136h340" fill="none" stroke="#403f39" stroke-width="1" stroke-dasharray="2 5"/>
+<path d="M20 113 30 100 40 115 50 93 60 82 70 89 80 79 90 70 100 83 110 103 120 91 130 108 140 116 150 94 160 85 170 91 180 75 190 90 200 95 210 107 220 90 230 95 240 75 250 61 260 75 270 64 280 85 290 77 300 89 310 102 320 87 330 93 340 80 350 98 360 92" fill="none" stroke="#666860" stroke-width="1.7" />
+<path d="M20 46V139" fill="none" stroke="#eee1c2" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="20" cy="113" r="9" fill="#eee1c2" opacity="0.18"/>
+<circle cx="20" cy="113" r="4" fill="#eee1c2" opacity="1"/>
+<path d="M20 155H360" fill="none" stroke="#494941" stroke-width="1.2" />
+<path d="M20 155H20" fill="none" stroke="#acd5be" stroke-width="1.4" />
+<circle cx="20" cy="155" r="4" fill="#acd5be" opacity="1"/>
+<circle cx="180" cy="155" r="4" fill="#676661" opacity="1"/>
+<circle cx="360" cy="155" r="4" fill="#676661" opacity="1"/>
+<text x="20" y="186" fill="#f6f3ed" font-size="16" font-weight="520" text-anchor="start" letter-spacing="-.4">시작</text>
+<text x="180" y="186" fill="#a7a49c" font-size="16" font-weight="520" text-anchor="middle" letter-spacing="-.4">모의 운용</text>
+<text x="360" y="186" fill="#a7a49c" font-size="16" font-weight="520" text-anchor="end" letter-spacing="-.4">점검</text>
+</g>
+</svg>

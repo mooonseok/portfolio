@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="210" viewBox="0 0 380 210" role="img" aria-label="인증 화면의 공통 구성 예시">
+<g stroke="none" fill="#f3ecdc" stroke-linejoin="round" stroke-linecap="round" font-family="Pretendard Variable, Pretendard, Arial, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<rect x="125" y="3" width="130" height="204" fill="#222321" rx="17" stroke="#77766e" stroke-width="1.6"/>
+<rect x="132" y="10" width="116" height="190" fill="#141514" rx="12" stroke="none" stroke-width="1"/>
+<rect x="173" y="14" width="34" height="4" fill="#49483f" rx="2" stroke="none" stroke-width="1"/>
+<rect x="172" y="192" width="36" height="3" fill="#56564f" rx="1.5" stroke="none" stroke-width="1"/>
+<path d="M190 32l16 6v11c0 11-9 16-16 20-7-4-16-9-16-20V38z" stroke="#a3d1c2" fill="#23332f" stroke-width="1.4" />
+<path d="M182 50l6 6 10-13" stroke="#a3d1c2" fill="none" stroke-width="2.2" />
+<text x="190" y="91" fill="#f3ecdc" font-size="17" text-anchor="middle" font-weight="620">인증</text>
+<rect x="145" y="104" width="90" height="15" fill="#292a28" rx="4" stroke="#504f47" stroke-width="1"/>
+<rect x="153" y="110" width="37" height="3" fill="#908a7b" rx="2" stroke="none" stroke-width="1"/>
+<rect x="145" y="124" width="90" height="15" fill="#292a28" rx="4" stroke="#504f47" stroke-width="1"/>
+<rect x="153" y="130" width="37" height="3" fill="#908a7b" rx="2" stroke="none" stroke-width="1"/>
+<rect x="145" y="151" width="90" height="28" fill="#a3d1c2" rx="5" stroke="none" stroke-width="1"/>
+<text x="190" y="171" fill="#181817" font-size="16" text-anchor="middle" font-weight="680">확인</text>
+<path d="M101 85h35M244 165h35" stroke="#56564f" fill="none" stroke-width="1.4" />
+<circle cx="137" cy="85" r="2.4" fill="#e5c68b" stroke="none" stroke-width="1"/>
+<circle cx="244" cy="165" r="2.4" fill="#e5c68b" stroke="none" stroke-width="1"/>
+<text x="98" y="91" fill="#bcb9af" font-size="16" text-anchor="end" font-weight="510">화면 제목</text>
+<text x="284" y="171" fill="#bcb9af" font-size="16" text-anchor="start" font-weight="510">주요 버튼</text>
+</g>
+</svg>

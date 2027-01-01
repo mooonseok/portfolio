@@ -1,0 +1,54 @@
+.pending[open][data-story-root] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f1eee7;
+}
+.pending::backdrop {
+  background: transparent;
+}
+.wait {
+  width: 100%;
+  height: 100%;
+  cursor: progress;
+}
+.wait:after {
+  content: '';
+  position: absolute;
+  bottom: 8vh;
+  left: 45%;
+  width: 10%;
+  height: 2px;
+  background: currentColor;
+  animation: loading 1s 0.3s infinite alternate both;
+}
+@keyframes loading {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 24px;
+  background: #0c0c0c;
+}
+.error button {
+  min-height: 44px;
+  text-decoration: underline;
+}

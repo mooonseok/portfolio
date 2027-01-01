@@ -5,6 +5,39 @@ import { resolve } from 'node:path';
 import { loadContent } from './content-loader.mjs';
 
 const root = resolve(import.meta.dirname, '../..');
+test('홈의 세 화면, 열 개의 표지와 연락 아이콘 연결', () => {
+  const html = readFileSync(
+    resolve(root, '.next/server/app/index.html'),
+    'utf8'
+  );
+  const main = html.match(
+    /<main\b[^>]*id="main-content"[^>]*>([\s\S]*?)<\/main>/
+  )?.[1];
+  assert.ok(main);
+  assert.equal([...main.matchAll(/<h1\b/g)].length, 1);
+  const ids = [...main.matchAll(/<section\b[^>]*id="([^"]+)"/g)].map(
+    (m) => m[1]
+  );
+  assert.deepEqual(ids, ['home', 'projects', 'contact']);
+  for (const id of ids) assert.ok(html.includes('href="#' + id + '"'));
+  const gallery = main.split('id="projects"')[1].split('</section>')[0];
+  assert.equal([...gallery.matchAll(/aria-haspopup="dialog"/g)].length, 10);
+  assert.equal([...gallery.matchAll(/<img\b/g)].length, 10);
+  const contact = main.match(
+    /<section\b[^>]*id="contact"[^>]*>([\s\S]*?)<\/section>/
+  )?.[1];
+  assert.ok(contact);
+  const { site } = loadContent(resolve(root, 'src/content/site.ts'));
+  assert.deepEqual(
+    [...contact.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]),
+    ['mailto:' + site.contact.email, site.contact.github]
+  );
+  assert.equal(contact.replace(/<[^>]*>/g, '').trim(), '');
+});
+
+const { homeProjects } = loadContent(
+  resolve(root, 'src/content/home-projects.ts')
+);
 const { getProjects, groupsFor } = loadContent(
   resolve(root, 'src/lib/content.ts')
 );
@@ -16,6 +49,45 @@ for (const project of getProjects()) {
     );
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(ids.length, new Set(ids).size, 'duplicate rendered ids');
+    const index = homeProjects.findIndex(
+      (p) => p.detail === '/work/' + project.slug
+    );
+    assert.ok(index >= 0);
+    const current = homeProjects[index];
+    const next = homeProjects[index + 1];
+    const { story } = loadContent(
+      resolve(root, 'src/content/stories', current.id + '.ts')
+    );
+    assert.equal([...html.matchAll(/<main\b/g)].length, 1);
+    assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
+    const title = html.match(/<h1\b[^>]*id="story-title"[^>]*>([^<]+)<\/h1>/);
+    assert.equal(title?.[1], current.title);
+    const panorama = html
+      .split('id="story-scope"')[1]
+      ?.split('id="story-lab"')[0];
+    const caption = panorama?.match(/<figcaption\b[^>]*>([^<]+)<\/figcaption>/);
+    assert.equal(caption?.[1], story.panoramaCaption);
+    assert.match(html, /<details\b[^>]*id="technical"/);
+    assert.ok(html.includes('href="' + (next.detail ?? '/#' + next.id) + '"'));
+    assert.ok(html.includes('href="/#projects"'));
+    const tabs = [
+      ...html.matchAll(
+        /<button\b[^>]*aria-controls="story-stage"[^>]*>([^<]*)<\/button>/g
+      ),
+    ];
+    assert.deepEqual(
+      tabs.map((t) => t[1]),
+      story.cases.map((c) => c.tab)
+    );
+    for (const id of [
+      'story-front',
+      'story-scope',
+      'story-lab',
+      'story-stage',
+      'story-note',
+    ]) {
+      assert.ok(ids.includes(id), id);
+    }
     const targets = new Set(groupsFor(project).map((g) => g.id));
     const collect = (value) => {
       if (!value || typeof value !== 'object') return;

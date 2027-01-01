@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="210" viewBox="0 0 380 210" role="img" aria-label="관리자 화면의 항목을 한 열로 보여 주는 예시">
+<g stroke="none" fill="#f3ecdc" stroke-linejoin="round" stroke-linecap="round" font-family="Pretendard Variable, Pretendard, Arial, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<rect x="125" y="3" width="130" height="204" fill="#222321" rx="17" stroke="#77766e" stroke-width="1.6"/>
+<rect x="132" y="10" width="116" height="190" fill="#141514" rx="12" stroke="none" stroke-width="1"/>
+<rect x="173" y="14" width="34" height="4" fill="#49483f" rx="2" stroke="none" stroke-width="1"/>
+<rect x="172" y="192" width="36" height="3" fill="#56564f" rx="1.5" stroke="none" stroke-width="1"/>
+<rect x="144" y="34" width="73" height="5" fill="#dcd2b7" rx="2" stroke="none" stroke-width="1"/>
+<path d="M224 32h12m-12 5h12m-12 5h12" stroke="#bcb9af" fill="none" stroke-width="1.4" />
+<g transform="translate(141 56)">
+<rect x="0" y="0" width="98" height="34" fill="#292c28" rx="4" stroke="#434840" stroke-width="1"/>
+<rect x="4" y="4" width="90" height="26" fill="#292c28" rx="2" stroke="none" stroke-width="1"/>
+<circle cx="14" cy="12" r="4" fill="#e5c68b" stroke="none" stroke-width="1"/>
+<rect x="24" y="10" width="44.1" height="4" fill="#8e8a7d" rx="2" stroke="none" stroke-width="1"/>
+<rect x="10" y="21" width="77" height="2" fill="#56564f" rx="1" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(141 99)">
+<rect x="0" y="0" width="98" height="34" fill="#292c28" rx="4" stroke="#434840" stroke-width="1"/>
+<rect x="4" y="4" width="90" height="26" fill="#292c28" rx="2" stroke="none" stroke-width="1"/>
+<circle cx="14" cy="12" r="4" fill="#a0bfce" stroke="none" stroke-width="1"/>
+<rect x="24" y="10" width="44.1" height="4" fill="#8e8a7d" rx="2" stroke="none" stroke-width="1"/>
+<rect x="10" y="21" width="77" height="2" fill="#56564f" rx="1" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(141 142)">
+<rect x="0" y="0" width="98" height="34" fill="#292c28" rx="4" stroke="#434840" stroke-width="1"/>
+<rect x="4" y="4" width="90" height="26" fill="#292c28" rx="2" stroke="none" stroke-width="1"/>
+<circle cx="14" cy="12" r="4" fill="#a3d1c2" stroke="none" stroke-width="1"/>
+<rect x="24" y="10" width="44.1" height="4" fill="#8e8a7d" rx="2" stroke="none" stroke-width="1"/>
+<rect x="10" y="21" width="77" height="2" fill="#56564f" rx="1" stroke="none" stroke-width="1"/>
+</g>
+<text x="101" y="110" fill="#bcb9af" font-size="16" text-anchor="end" font-weight="510">좁은 화면</text>
+<text x="277" y="110" fill="#a3d1c2" font-size="16" text-anchor="start" font-weight="510">세로 배치</text>
+</g>
+</svg>

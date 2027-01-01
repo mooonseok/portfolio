@@ -16,11 +16,13 @@ web
 
 ## Product Purpose
 
-박문석(Software Engineer, Flutter / Web / Backend)의 개인 포트폴리오다.
-홈(`/`)은 최근 30일 동안 커밋한 GitHub 레포를 주제별 프로젝트로 묶어 보여 주는
-작업 현황이다. 이력 페이지(`/portfolio`)에서 5개 프로젝트(FarmFam+, APC, Smart
-Farm, IndianBob, Emosave)의 서비스와 담당 범위를 훑고, 프로젝트별 상세
-페이지에서 기능 관계와 대표 구현 사례를 읽는다.
+박문석(Software Engineer, Mobile / Web / Backend)의 개인 포트폴리오다.
+홈(`/`)에서 소개, 프로젝트, 연락처를 차례로 볼 수 있다. Work와 Personal에 각각
+프로젝트 다섯 건이 있다. 두 묶음 모두 프로젝트별 개요와 기능별 구현 사례를
+제공한다. Work에는 기존 기술 자료로 가는 링크가 있고, Personal은 공개 저장소가
+있는 네 프로젝트에서 GitHub로 연결된다. 이력 페이지(`/portfolio`)에서 5개
+프로젝트(FarmFam+, APC, Smart Farm, IndianBob, Emosave)의 서비스와 담당 범위를
+훑고, 프로젝트별 상세 페이지에서 기능 관계와 대표 구현 사례를 읽는다.
 
 성공은 면접관이 프로젝트마다 "어떤 서비스였고, 이 사람이 어느 부분을 어떻게
 만들었는지"를 짧은 시간에 파악하고, 면접에서 물을 질문을 정할 수 있는 상태다.
@@ -39,12 +41,10 @@ Farm, IndianBob, Emosave)의 서비스와 담당 범위를 훑고, 프로젝트�
 
 ## Operating Context
 
-- CMS가 없고, 모든 문구·도식·이미지 참조는 `src/content`에 있다. 홈의 작업
-  현황만 GitHub GraphQL API에서 받아 1시간마다 다시 만들고,
-  `/api/github-webhook`이 서명을 확인한 요청에서 바로 갱신한다. 토큰이 없거나
-  조회에 실패하면 `src/content/activity-snapshot.ts`의 기록을 사용한다. 라우트는
-  홈(작업 현황), `portfolio`(이력), `work/[slug]` 5개, `ai`(AI 활용 방식),
-  `api/github-webhook`, not-found다.
+- CMS가 없고, 홈의 프로젝트 문구·표지·링크는 `src/content/home-projects.ts`에
+  있다. 홈은 GitHub 활동을 조회하지 않는다. 주요 경로는 홈(`/`),
+  이력(`/portfolio`), 구현 사례(`/work/[slug]` 5개), AI 활용 방식(`/ai`)이다.
+  기존 활동 수집 코드와 `/api/github-webhook`은 저장소에 남아 있다.
 - 경력 구성: 랩이오사(2021.09–2025.09, 분저장·인디언밥 외주), 아그리코어
   (2025.10–2026.10.31, FarmFam+·APC·Smart Farm).
 - 배포는 Vercel로 할 예정이다. 공식 공개 URL(canonical origin)은 아직 확정되지
@@ -66,23 +66,27 @@ Farm, IndianBob, Emosave)의 서비스와 담당 범위를 훑고, 프로젝트�
   사이트에 표시한다.
 - **선택은 방문자 조작으로만 바뀐다.** 스크롤로 도식의 선택 상태를 바꾸지
   않는다.
-- 소개한 서비스의 원본 코드는 이 저장소에 없다. 이 저장소는 포트폴리오 사이트
-  코드다.
+- 소개한 업무 프로젝트의 원본 코드는 이 저장소에 없다. 이 저장소는 포트폴리오
+  사이트 코드다.
 - 본문 언어는 한국어, 섹션·상태 라벨은 영어 대문자 표기를 함께 쓴다.
 
 ## Brand Commitments
 
-- 이름 표기 `PARK MOONSEOK`, 직함 `SOFTWARE ENGINEER`, 분야
-  `Flutter / Web / Backend`, 범위 `Selected Work 2022—2026`.
-- 공통 헤더는 `mooonseok`을 표시한다. 홈 디자인 기준은 모바일 투영을 보정한
-  프로젝트 광장이다(DESIGN.md).
+- 홈에는 `Moonseok Park`, `풀스택 개발자 박문석`, `Mobile / Web / Backend`를
+  표시한다. 홈 메뉴는 소개·프로젝트·연락이다.
+- 사이트 메타데이터에는 `PARK MOONSEOK`, `SOFTWARE ENGINEER`를 쓰고, 이력·AI
+  활용의 공통 헤더에는 `mooonseok`을 표시한다. 상세 상단에는 목록으로 돌아가는
+  링크와 현재 프로젝트의 목차가 있다.
 - 파비콘은 새김 초승달 이미지다(`src/app/favicon.ico`, `icon.png`,
   `apple-icon.png`).
 
 ## Evidence on Hand
 
-- 프로젝트 콘텐츠: `src/content/projects/<slug>.ts`, `<slug>-case.ts`.
-- 프로젝트 이미지: `public/images/projects/<project>/` (개념 재구성 이미지).
+- 상세 콘텐츠와 체험 안내는 `src/content/stories/<id>.ts`에 있고 단계별 이미지는
+  `public/images/stories/`에 있다. 회사별 기술 자료는 `src/content/projects/`의
+  `<slug>.ts`, `<slug>-case.ts`에 있다.
+- 홈 표지는 `public/images/home/`에, 이력·상세의 개념 이미지는
+  `public/images/projects/<project>/`에 있다.
 - 공개 앱 등록 페이지: 인디언밥, 분저장 Google Play 링크(README.md).
 - 없는 것(만들지 않는다): 사용자 수·다운로드 수·트래픽, 성능 개선 수치, 추천사,
   고객 로고, 수상·언론 보도, 실제 서비스 화면 캡처.
