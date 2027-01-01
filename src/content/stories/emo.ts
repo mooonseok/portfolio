@@ -7,6 +7,7 @@ export const story: ProjectStory = {
     '4인 팀에서 감정을 기록하는 탭과 마을 편집 화면을 담당했습니다. 아이템의 위치와 방향을 바꾸고, 편집 결과를 기기와 서버에 반영했습니다.',
   stack: ['Mobile', 'Cubit'],
   panorama: '/images/projects/emosave/main.jpg',
+  panoramaCaption: '서비스 화면을 대신한 개념 이미지',
   cases: [
     {
       tab: '감정 기록',

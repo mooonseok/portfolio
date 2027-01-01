@@ -7,6 +7,7 @@ export const story: ProjectStory = {
     '4인 팀에서 습관에 참여하는 앱 화면과 관리자 웹, 서버 API를 개발했습니다. 팀 생성과 가입 승인, 설정 변경 권한도 서버에서 처리했습니다.',
   stack: ['Mobile', 'Web', 'API'],
   panorama: '/images/projects/indian-bob/main.jpg',
+  panoramaCaption: '앱과 관리자 웹의 연결을 표현한 개념 이미지',
   cases: [
     {
       tab: '해빗 참여',

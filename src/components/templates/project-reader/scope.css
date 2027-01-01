@@ -56,6 +56,13 @@
   height: 100%;
   object-position: 50% 56%;
 }
+:where([data-story-root]) .panorama-caption {
+  margin: 10px var(--page-pad) 0;
+  color: #aaa9a4;
+  font-size: clamp(13px, 0.98vw, 16px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
 [data-story-root] .reader-panorama img {
   object-position: var(--landscape, 50% 55%);
 }

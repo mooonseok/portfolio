@@ -7,6 +7,7 @@ export const story: ProjectStory = {
     '농산물 입고부터 정산과 ERP 전송까지 연결했습니다. 현장 앱을 유지보수하고 근태와 전자결재 기능을 개발했습니다.',
   stack: ['Mobile', 'Web', 'API', 'DB'],
   panorama: '/images/projects/apc/main.jpg',
+  panoramaCaption: '농산물 물류 환경을 표현한 개념 이미지',
   cases: [
     {
       tab: '입고·정산',

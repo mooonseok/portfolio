@@ -1,4 +1,3 @@
-import dynamic from 'next/dynamic';
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Box } from '@/components/atoms/box';
 import { Button } from '@/components/atoms/button';
@@ -7,12 +6,7 @@ import { Text } from '@/components/atoms/text';
 import { StoryFrames } from '@/components/organisms/story-frames/story-frames';
 import { HEADING, TAG } from '@/constants/tag';
 import type { StoryCase } from '@/dto/project-story.dto';
-
-const ApcExample = dynamic(() =>
-  import('@/components/organisms/apc-example/apc-example').then(
-    (m) => m.ApcExample
-  )
-);
+import { ApcDemo } from './apc-demo';
 
 function Example({ item, index }: { item: StoryCase; index: number }) {
   const [open, setOpen] = useState(false);
@@ -59,7 +53,7 @@ function Example({ item, index }: { item: StoryCase; index: number }) {
         {item.frames.length ? (
           <StoryFrames frames={item.frames} />
         ) : (
-          <ApcExample index={index} />
+          <ApcDemo index={index} />
         )}
       </Box>
     </Box>
@@ -96,6 +90,14 @@ export function StoryLab({ cases, index, select }: Props) {
     return () => resize.disconnect();
   }, [index]);
   const move = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (
+      event.defaultPrevented ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey
+    )
+      return;
     const count = cases.length;
     const keys: Record<string, number> = {
       Home: 0,

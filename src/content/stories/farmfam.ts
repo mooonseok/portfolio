@@ -7,6 +7,7 @@ export const story: ProjectStory = {
     '4인 팀에서 공동구매와 시크릿딜의 서버 처리, 관리자 판매 설정 화면을 개발했습니다. 주문 취소 시 참여 수량과 재고를 정정하는 기능도 보완했습니다.',
   stack: ['Web', 'API', 'DB'],
   panorama: '/images/projects/farmfam/main.jpg',
+  panoramaCaption: '농산물 커머스를 표현한 개념 이미지',
   cases: [
     {
       tab: '공동구매',

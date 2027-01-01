@@ -39,7 +39,7 @@ interface Props {
   project: HomeProject;
   modal: RefObject<HTMLDialogElement | null>;
   origin: RefObject<HTMLButtonElement | null>;
-  open: (index: number) => void;
+  open: (index: number, fromKeys: boolean) => void;
   exit: () => void;
   leaving: boolean;
   keyboard: boolean;
@@ -87,7 +87,15 @@ export function StoryDialog({
   }, [project, attempt, leaving]);
   useLayoutEffect(() => {
     const dialog = modal.current;
-    if (!content || !dialog || !origin.current || failed || leaving) return;
+    if (
+      !content ||
+      content.project !== project ||
+      !dialog ||
+      !origin.current ||
+      failed ||
+      leaving
+    )
+      return;
     motion.current?.cancel();
     const paper = dialog.querySelector<HTMLElement>('[data-story-paper]');
     paper?.focus({ preventScroll: true });
@@ -104,7 +112,7 @@ export function StoryDialog({
         { duration: 440, easing: 'cubic-bezier(.23,1,.32,1)' }
       );
     }
-  }, [content, modal, origin, failed, keyboard, leaving]);
+  }, [content, modal, origin, failed, keyboard, leaving, project]);
   useLayoutEffect(() => {
     if (!leaving) return;
     const dialog = modal.current;
@@ -161,8 +169,8 @@ export function StoryDialog({
           project={content.project}
           story={content.story}
           onExit={close}
-          onNext={(index) => {
-            if (!leaving && content.project === project) open(index);
+          onNext={(index, fromKeys) => {
+            if (!leaving && content.project === project) open(index, fromKeys);
           }}
         />
       ) : (

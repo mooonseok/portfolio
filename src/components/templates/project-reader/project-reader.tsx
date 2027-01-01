@@ -27,7 +27,7 @@ interface Props {
   story: ProjectStory;
   children?: ReactNode;
   onExit?: () => void;
-  onNext?: (index: number) => void;
+  onNext?: (index: number, fromKeys: boolean) => void;
 }
 
 export function ProjectReader({
@@ -112,7 +112,10 @@ export function ProjectReader({
         <Box className='reader-foot'>
           {exit('프로젝트 목록')}
           {onNext ? (
-            <Button {...forward} onClick={() => onNext(nextIndex)} />
+            <Button
+              {...forward}
+              onClick={(event) => onNext(nextIndex, event.detail === 0)}
+            />
           ) : (
             <Anchor {...forward} href={next.detail ?? '/#' + next.id} />
           )}

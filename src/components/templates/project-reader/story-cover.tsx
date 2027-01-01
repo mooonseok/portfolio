@@ -133,18 +133,24 @@ export function StoryCover({ project: p, story, scope, onPick }: Props) {
             ))}
           </Box>
         </Box>
-        <Box
-          as={TAG.FIGURE}
-          className={'reader-panorama' + (p.detail ? '' : ' accent')}
-          style={{ '--landscape': landscape[p.id] } as CSSProperties}
-        >
-          <Image
-            src={story.panorama ?? p.cover}
-            alt=''
-            unoptimized
-            fill
-            draggable={false}
-          />
+        <Box as={TAG.FIGURE}>
+          <Box
+            className={'reader-panorama' + (p.detail ? '' : ' accent')}
+            style={{ '--landscape': landscape[p.id] } as CSSProperties}
+          >
+            <Image
+              src={story.panorama ?? p.cover}
+              alt=''
+              unoptimized
+              fill
+              draggable={false}
+            />
+          </Box>
+          {story.panoramaCaption && (
+            <Text as={TAG.FIGCAPTION} className='panorama-caption'>
+              {story.panoramaCaption}
+            </Text>
+          )}
         </Box>
       </Box>
     </>

@@ -21,5 +21,6 @@ export interface ProjectStory {
   summary: string;
   stack: string[];
   panorama?: string;
+  panoramaCaption?: string;
   cases: StoryCase[];
 }

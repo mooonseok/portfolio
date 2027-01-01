@@ -7,6 +7,7 @@ export const story: ProjectStory = {
     '2인 팀에서 사무실 센서의 온습도와 CO₂ 측정값을 대시보드에 연결했습니다. LED 제어는 별도로 실험했으며 실제 농장에 적용하기 전 단계입니다.',
   stack: ['Sensor', 'MQTT', 'Dashboard'],
   panorama: '/images/projects/smart-farm/main.jpg',
+  panoramaCaption: '재배 환경 개념 이미지 · 실제 시험은 사무실에서 진행',
   cases: [
     {
       tab: '센서 측정',

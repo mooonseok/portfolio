@@ -62,6 +62,11 @@ for (const project of getProjects()) {
     assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
     const title = html.match(/<h1\b[^>]*id="story-title"[^>]*>([^<]+)<\/h1>/);
     assert.equal(title?.[1], current.title);
+    const panorama = html
+      .split('id="story-scope"')[1]
+      ?.split('id="story-lab"')[0];
+    const caption = panorama?.match(/<figcaption\b[^>]*>([^<]+)<\/figcaption>/);
+    assert.equal(caption?.[1], story.panoramaCaption);
     assert.match(html, /<details\b[^>]*id="technical"/);
     assert.ok(html.includes('href="' + (next.detail ?? '/#' + next.id) + '"'));
     assert.ok(html.includes('href="/#projects"'));

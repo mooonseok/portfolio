@@ -342,8 +342,9 @@ deployment. The LED control experiment remains a separate scope.
 - Reveal hiding is enabled per mounted scene, so failed hydration keeps server
   content visible; print always shows reveal items, diagram lines and every tech
   note.
-- 이력의 개념 이미지에는 캡션을 표시하고 상세 체험에는 모의 실행 또는 동작
-  예시를 표시합니다.
+- 회사 프로젝트의 이력과 상세에 같은 개념 이미지 설명을 표시합니다. 상세의
+  `panoramaCaption`은 이력의 `visuals.home.caption`과 일치해야 합니다. 체험은
+  모의 실행 또는 동작 예시로 구분합니다.
 - 404는 한국어 문구와 홈 링크를 제공합니다.
 - 선택 패널의 상태는 버튼과 접근성 속성으로 전달합니다. 주요 조작 대상은 44×44px
   이상입니다.

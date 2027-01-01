@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { loadContent } from '../verification/content-loader.mjs';
 
 const root = resolve(import.meta.dirname, '../..');
+const { getProjects } = loadContent(resolve(root, 'src/lib/content.ts'));
 const { homeProjects } = loadContent(
   resolve(root, 'src/content/home-projects.ts')
 );
@@ -93,6 +94,19 @@ test('업무 사례는 해당 상세 경로와 파노라마, 개인 작업은 �
       const expected = repos[id] && 'https://github.com/mooonseok/' + repos[id];
       assert.equal(repo, expected, id);
     }
+  }
+});
+
+test('회사 프로젝트 5건의 상세 파노라마에 기존 개념 이미지 설명을 유지', () => {
+  const work = homeProjects.filter((project) => project.detail);
+  const projects = getProjects();
+  assert.equal(work.length, 5);
+  for (const { id, detail } of work) {
+    const project = projects.find((p) => detail === '/work/' + p.slug);
+    assert.ok(project, detail);
+    const caption = project.visuals.home.caption;
+    assert.ok(caption?.trim(), id);
+    assert.equal(stories[id].panoramaCaption, caption, id);
   }
 });
 
