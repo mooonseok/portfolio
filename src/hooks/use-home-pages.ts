@@ -1,4 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
+import { homeProjects } from '@/content/home-projects';
 import { MEDIA } from '@/constants/breakpoint';
 import { homeWheel } from '@/lib/home-wheel';
 
@@ -11,6 +12,8 @@ export function useHomePages(ref: RefObject<HTMLDivElement | null>) {
       root.querySelectorAll<HTMLElement>('main > section')
     );
     const byHash = (hash: string) => sections.find((s) => '#' + s.id === hash);
+    const story = () => homeProjects.some((p) => location.hash === '#' + p.id);
+    const destination = () => byHash(story() ? '#projects' : location.hash);
     const top = (s: HTMLElement) =>
       Math.round(s.getBoundingClientRect().top + window.scrollY);
     const current = () =>
@@ -19,7 +22,7 @@ export function useHomePages(ref: RefObject<HTMLDivElement | null>) {
       );
     const reduced = matchMedia(MEDIA.REDUCED_MOTION);
     const step = homeWheel();
-    const modal = () => Boolean(root.querySelector('dialog[open]'));
+    const modal = () => story() || Boolean(root.querySelector('dialog[open]'));
     const control = new AbortController();
     const signal = control.signal;
     let frame = 0;
@@ -28,7 +31,8 @@ export function useHomePages(ref: RefObject<HTMLDivElement | null>) {
     let focusDestination = false;
     const remember = (s: HTMLElement) => {
       const hash = '#' + s.id;
-      if (location.hash !== hash) history.replaceState(history.state, '', hash);
+      if (!story() && location.hash !== hash)
+        history.replaceState(history.state, '', hash);
     };
     const sync = () => {
       const s = current();
@@ -58,9 +62,10 @@ export function useHomePages(ref: RefObject<HTMLDivElement | null>) {
       cancelAnimationFrame(frame);
       const from = scrollY;
       const distance = top(s) - from;
+      if (Math.abs(distance) < 2) return finish(s);
       const focus = document.activeElement;
       if (focus instanceof HTMLElement && focus.closest('main')) focus.blur();
-      if (reduced.matches || Math.abs(distance) < 2) return finish(s);
+      if (reduced.matches) return finish(s);
       root.dataset.paging = 'true';
       target = s;
       const duration = Math.abs(distance) > innerHeight * 1.2 ? 880 : 720;
@@ -144,7 +149,7 @@ export function useHomePages(ref: RefObject<HTMLDivElement | null>) {
     const settle = () => {
       if (target) finish(target);
     };
-    const hash = () => go(byHash(location.hash) ?? sections[0]);
+    const hash = () => go(destination() ?? sections[0]);
     root.addEventListener('click', link, { signal });
     window.addEventListener('wheel', wheel, { signal, passive: false });
     window.addEventListener('keydown', keys, { signal });
@@ -153,7 +158,7 @@ export function useHomePages(ref: RefObject<HTMLDivElement | null>) {
     window.addEventListener('scroll', sync, { signal, passive: true });
     window.addEventListener('hashchange', hash, { signal });
     reduced.addEventListener('change', settle, { signal });
-    const initial = byHash(location.hash);
+    const initial = destination();
     if (initial) jump(top(initial));
     setScene(current().id);
     return () => {

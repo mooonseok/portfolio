@@ -1,21 +1,18 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ComponentPropsWithRef, PointerEvent } from 'react';
 import { GALLERY } from '@/constants/gallery';
+
+import { useStoryNavigation } from './use-story-navigation';
 
 const paging = '[data-paging="true"]';
 
 export function useProjectGallery() {
   const root = useRef<HTMLDivElement>(null);
-  const modal = useRef<HTMLDialogElement>(null);
-  const origin = useRef<HTMLButtonElement>(null);
   const timer = useRef(0);
   const input = useRef('mouse');
   const [active, setActive] = useState<number | null>(null);
-  const [opened, setOpened] = useState<number | null>(null);
-
-  useLayoutEffect(() => {
-    if (opened !== null && !modal.current?.open) modal.current?.showModal();
-  }, [opened]);
+  const navigation = useStoryNavigation(root, setActive);
+  const { modal } = navigation;
 
   useEffect(() => {
     const gallery = root.current;
@@ -54,7 +51,7 @@ export function useProjectGallery() {
       document.removeEventListener('keydown', key, true);
       document.removeEventListener('pointerdown', outside, true);
     };
-  }, []);
+  }, [modal]);
 
   function leave(e: PointerEvent<HTMLDivElement>) {
     if (
@@ -109,8 +106,7 @@ export function useProjectGallery() {
         window.clearTimeout(timer.current);
         setActive(index);
         if (active === index || input.current === 'mouse' || e.detail === 0) {
-          origin.current = e.currentTarget;
-          setOpened(index);
+          navigation.open(index, e.detail === 0);
         }
       },
       onKeyDown: (e) => {
@@ -153,15 +149,5 @@ export function useProjectGallery() {
         setActive(null);
     },
   };
-  const dialog: ComponentPropsWithRef<'dialog'> = {
-    ref: modal,
-    onClose: () => {
-      setOpened(null);
-      origin.current?.focus({ preventScroll: true });
-      if (input.current === 'mouse' && !origin.current?.matches(':hover'))
-        setActive(null);
-    },
-  };
-
-  return { gallery, leave, trigger, dialog, opened };
+  return { gallery, leave, trigger, navigation };
 }

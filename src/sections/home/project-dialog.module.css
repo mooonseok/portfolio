@@ -1,152 +1,54 @@
-.dialog {
-  padding: 0;
-  background: #1c1c1b;
-  color: #f3f0e9;
-  width: min(900px, 88vw);
+.pending[open][data-story-root] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
   max-width: none;
-  border: none;
-  border-radius: 8px;
-  max-height: 89svh;
-  line-height: normal;
-  margin: auto;
-  overscroll-behavior: contain;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f1eee7;
 }
-.dialog::backdrop {
-  background: #050505cd;
-  backdrop-filter: blur(13px);
+.pending::backdrop {
+  background: transparent;
 }
-.story {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  position: relative;
-  min-height: min(66svh, 520px);
-}
-.artwork {
-  position: relative;
-  overflow: hidden;
-  min-height: 315px;
-}
-.artwork img {
-  position: absolute;
+.wait {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  cursor: progress;
 }
-.article {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 70px 10%;
-  word-break: keep-all;
-}
-.owner {
-  font-size: 14px;
-  color: #d7cbb8;
-}
-.article h2 {
-  margin: 13px 0 34px;
-  font-size: clamp(32px, 3.8vw, 50px);
-  font-weight: 600;
-  letter-spacing: -0.054em;
-  line-height: 1.12;
-}
-.service {
-  font-size: 18px;
-  font-weight: 580;
-  line-height: 1.4;
-}
-.copy {
-  font-size: 16px;
-  line-height: 1.73;
-  color: #c2c0bb;
-  margin-top: 12px;
-}
-a.source {
-  gap: 7px;
-  margin-top: 30px;
-  font-size: 15px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-a.source svg {
-  width: 14px;
-  height: 14px;
-}
-button.close {
-  border-radius: 50%;
-  width: 46px;
-  height: 46px;
-  transition: background 0.3s;
+.wait:after {
+  content: '';
   position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 2;
-  background: #111b;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  padding: 0;
+  bottom: 8vh;
+  left: 45%;
+  width: 10%;
+  height: 2px;
+  background: currentColor;
+  animation: loading 1s 0.3s infinite alternate both;
 }
-button.close:hover {
-  background: #333;
-}
-@media (max-width: 760px) {
-  .dialog {
-    width: 91vw;
-    max-width: 520px;
+@keyframes loading {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
   }
-  .story {
-    grid-template-columns: 1fr;
-  }
-  .artwork {
-    min-height: min(37svh, 70vw);
-  }
-  .article {
-    padding: 24px 24px 32px;
-  }
-  .article h2 {
-    margin: 9px 0 20px;
-  }
-  .copy {
-    font-size: 15px;
-  }
-  .service {
-    font-size: 17px;
-  }
-  button.close {
-    width: 44px;
-    height: 44px;
-    right: 10px;
-    top: 10px;
-  }
-  .owner {
-    font-size: 13px;
-  }
-  a.source {
-    margin-top: 20px;
+  to {
+    opacity: 1;
+    transform: scaleX(1);
   }
 }
-button.close svg {
-  width: 24px;
-  height: 24px;
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 24px;
+  background: #0c0c0c;
 }
-.article p {
-  text-wrap: wrap;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .dialog[open] {
-    animation: appear 320ms cubic-bezier(0.22, 0.7, 0.2, 1);
-  }
-  @keyframes appear {
-    from {
-      opacity: 0;
-      transform: translateY(14px) scale(0.99);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
+.error button {
+  min-height: 44px;
+  text-decoration: underline;
 }

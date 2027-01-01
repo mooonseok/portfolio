@@ -3,10 +3,10 @@
 import { homeProjects } from '@/content/home-projects';
 import { useProjectGallery } from '@/hooks/use-project-gallery';
 import { GalleryView } from './gallery-view';
-import { ProjectDialogView } from './project-dialog-view';
+import { StoryDialog } from './story-dialog';
 
 export function GalleryContainer() {
-  const { gallery, leave, trigger, dialog, opened } = useProjectGallery();
+  const { gallery, leave, trigger, navigation } = useProjectGallery();
 
   return (
     <>
@@ -18,8 +18,11 @@ export function GalleryContainer() {
           props: trigger(index),
         }))}
       />
-      {opened !== null && (
-        <ProjectDialogView dialog={dialog} project={homeProjects[opened]} />
+      {navigation.opened !== null && (
+        <StoryDialog
+          {...navigation}
+          project={homeProjects[navigation.opened]}
+        />
       )}
     </>
   );
