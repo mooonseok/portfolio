@@ -16,7 +16,7 @@ web
 
 ## Product Purpose
 
-박문석(Software Engineer, Flutter / Web / Backend)의 개인 포트폴리오다.
+박문석(Software Engineer, Mobile / Web / Backend)의 개인 포트폴리오다.
 홈(`/`)에서 소개, 프로젝트, 연락처를 차례로 볼 수 있다. Work와 Personal에 각각
 프로젝트 다섯 건이 있다. 두 묶음 모두 프로젝트별 개요와 기능별 구현 사례를
 제공한다. Work에는 기존 기술 자료로 가는 링크가 있고, Personal은 공개 저장소가

@@ -6,7 +6,7 @@ export const site: Site = {
   name: 'PARK MOONSEOK',
   handle: 'mooonseok',
   role: 'SOFTWARE ENGINEER',
-  disciplines: 'Flutter / Web / Backend',
+  disciplines: 'Mobile / Web / Backend',
   range: { label: 'Selected Work', years: '2022—2026' },
   contact: {
     email: 'mspark9696@naver.com',

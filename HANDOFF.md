@@ -399,10 +399,11 @@ deployment. The LED control experiment remains a separate scope.
    origin is unset; invalid configured values raise a configuration error. Leave
    indexing unset or `false` for previews. Rebuild when these settings change.
    These settings do not provide access control.
-7. **Social sharing:** Home, case pages and `/ai` use their own titles and
-   descriptions with the common card `public/social/portfolio.png`. Check the
-   actual deployment's canonical URLs, image URLs, robots and sitemap after its
-   public URL is confirmed. Build-time configuration details are in README.
+7. **Social sharing:** Home, `/portfolio`, case pages and `/ai` use their own
+   titles and descriptions with the common card `public/social/portfolio.png`.
+   Check the actual deployment's canonical URLs, image URLs, robots and sitemap
+   after its public URL is confirmed. Build-time configuration details are in
+   README.
 8. **Metadata verification:** After the build, run `pnpm check:metadata` with
    the same `SITE_URL` / `SITE_INDEXABLE` values used for that build. The
    checker does not load `.env.local`; supply the values through the shell
