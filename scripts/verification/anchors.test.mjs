@@ -5,6 +5,36 @@ import { resolve } from 'node:path';
 import { loadContent } from './content-loader.mjs';
 
 const root = resolve(import.meta.dirname, '../..');
+test('홈의 세 화면, 열 개의 표지와 연락 아이콘 연결', () => {
+  const html = readFileSync(
+    resolve(root, '.next/server/app/index.html'),
+    'utf8'
+  );
+  const main = html.match(
+    /<main\b[^>]*id="main-content"[^>]*>([\s\S]*?)<\/main>/
+  )?.[1];
+  assert.ok(main);
+  assert.equal([...main.matchAll(/<h1\b/g)].length, 1);
+  const ids = [...main.matchAll(/<section\b[^>]*id="([^"]+)"/g)].map(
+    (m) => m[1]
+  );
+  assert.deepEqual(ids, ['home', 'projects', 'contact']);
+  for (const id of ids) assert.ok(html.includes('href="#' + id + '"'));
+  const gallery = main.split('id="projects"')[1].split('</section>')[0];
+  assert.equal([...gallery.matchAll(/aria-haspopup="dialog"/g)].length, 10);
+  assert.equal([...gallery.matchAll(/<img\b/g)].length, 10);
+  const contact = main.match(
+    /<section\b[^>]*id="contact"[^>]*>([\s\S]*?)<\/section>/
+  )?.[1];
+  assert.ok(contact);
+  const { site } = loadContent(resolve(root, 'src/content/site.ts'));
+  assert.deepEqual(
+    [...contact.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((m) => m[1]),
+    ['mailto:' + site.contact.email, site.contact.github]
+  );
+  assert.equal(contact.replace(/<[^>]*>/g, '').trim(), '');
+});
+
 const { getProjects, groupsFor } = loadContent(
   resolve(root, 'src/lib/content.ts')
 );

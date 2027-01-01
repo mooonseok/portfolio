@@ -1,0 +1,109 @@
+.bar {
+  height: var(--head);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--gutter);
+  background: linear-gradient(to bottom, #0c0c0c 0%, #0c0c0ceb 18%, #0c0c0c00);
+  pointer-events: none;
+}
+[data-scene='projects'] > .bar {
+  background: var(--ground);
+}
+.bar a {
+  min-height: 44px;
+  min-width: 44px;
+  pointer-events: auto;
+}
+.mark {
+  color: #ebe3cb;
+  margin-left: -8px;
+}
+.mark svg {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.48s;
+}
+.bar nav {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: clamp(14px, 2vw, 56px);
+  white-space: nowrap;
+  font-size: clamp(14px, 1.1vw, 19px);
+  font-weight: 530;
+}
+.bar nav a {
+  color: #a5a5a4;
+  position: relative;
+  transition: color 0.24s;
+}
+.bar nav a:is(:hover, [aria-current]) {
+  color: var(--cream);
+}
+.bar nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 100%;
+  width: 4px;
+  height: 4px;
+  background: #e9ddbd;
+}
+.github {
+  margin-right: -8px;
+}
+.github svg {
+  width: 22px;
+  height: 22px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mark:hover svg {
+    animation: nod 0.78s cubic-bezier(0.24, 0.65, 0.28, 1) both;
+  }
+}
+@keyframes nod {
+  0% {
+    transform: none;
+  }
+  45% {
+    transform: translateY(-1.5px) rotate(-25deg) scale(1.09);
+    color: #fff4d9;
+  }
+  76% {
+    transform: rotate(-10deg) scale(1.025);
+  }
+  100% {
+    transform: rotate(-14deg) scale(1.05);
+    color: #f6e2bf;
+  }
+}
+@media (max-width: 900px) {
+  .mark svg {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 760px) {
+  .bar nav {
+    gap: 9px;
+    font-size: 13px;
+  }
+  .mark {
+    margin-left: -6px;
+  }
+  .mark svg {
+    width: 28px;
+    height: 28px;
+  }
+  .github svg {
+    width: 19px;
+    height: 19px;
+  }
+}

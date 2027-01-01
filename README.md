@@ -4,16 +4,17 @@ Flutter 앱·관리자 웹·서버 API와 기기 실험에서 맡은 업무를 �
 포트폴리오입니다. Emosave, IndianBob, FarmFam+, APC, Smart Farm의 담당 범위와
 구현 사례를 담았습니다.
 
-**이 저장소는 포트폴리오 사이트 코드입니다.** 소개한 서비스의 원본 구현은 별도
-프로젝트에 있습니다. 이미지·도식·체험 기능은 담당 업무를 설명하기 위한 재구성
-자료입니다.
+**이 저장소는 포트폴리오 사이트 코드입니다.** 소개한 업무 프로젝트의 원본 구현은
+별도 프로젝트에 있습니다. 이미지·도식·체험 기능은 담당 업무를 설명하기 위한
+재구성 자료입니다.
 
 ## 주요 기능
 
-- **작업 현황 홈(`/`)**: 최근 30일 동안 커밋한 GitHub 레포를 주제별 프로젝트로
-  묶어 등각 광장 위 단말로 보여 줍니다. 단말을 선택하면 최근 변경 제목과 마지막
-  커밋 날짜, 공개 저장소 링크를 확인할 수 있습니다. 바닥과 단말 받침은
-  휴대폰에서도 가로 2 대 세로 1 비율을 사용합니다.
+- **홈(`/`)**은 소개·프로젝트·연락 세 화면으로 구성됩니다. Work와 Personal에서
+  각각 다섯 프로젝트의 표지를 펼치고 설명을 읽을 수 있습니다. Work에서는 상세
+  보기로 해당 구현 사례를 읽을 수 있습니다. Personal에서는 공개 저장소가 있을
+  때만 GitHub 링크를 표시합니다. 연락 화면에는 이메일과 GitHub 프로필 링크가
+  있습니다.
 - **프로젝트 이력(`/portfolio`)**: 다섯 프로젝트를 선택해 서비스와 담당 업무를
   확인하고 구현 사례로 이동합니다.
 - **프로젝트별 구현 사례**: 담당 기능, 기능 간 연결, 구현 방식과 검증 범위를
@@ -21,13 +22,6 @@ Flutter 앱·관리자 웹·서버 API와 기기 실험에서 맡은 업무를 �
 - **Emosave 배치 편집 예시**: 돔 안의 캐릭터를 선택·이동·회전·크기 조절·삭제하고
   처음 배치로 복원할 수 있습니다. 실제 앱 화면이나 Flutter 구현을 그대로 재현한
   기능은 아니며, 저장이나 API 호출은 하지 않습니다.
-
-홈의 최근 작업은 날짜·저장소 구분을 붙이지 않고 커밋 제목만 표시합니다. 별도
-요약 등록이나 유료 API 없이 설정·검사·빌드·배포 등 내부 개발 작업을 규칙으로
-제외한 뒤 최신 세 개를 보여 줍니다. 알림 설정이나 입력 검증처럼 제품 기능에
-해당하는 제목은 유지합니다. 기능과 내부 작업이 섞인 제목은 전체를 제외하며,
-규칙에 없는 내부 표현은 남을 수 있습니다. 커밋 수와 날짜는 필터링 전 GitHub
-기록을 유지합니다.
 
 공개 앱 정보는
 [인디언밥](https://play.google.com/store/apps/details?id=com.connecto.indianbob&hl=ko)과
@@ -38,9 +32,8 @@ Google Play 등록 페이지에서 확인할 수 있습니다.
 
 Next.js 15(App Router), React 19, TypeScript, Tailwind CSS v4, Three.js, GSAP를
 사용합니다. 별도 CMS 없이 `src/content`의 데이터로 페이지를 정적으로 생성합니다.
-홈의 작업 현황만 GitHub GraphQL API에서 가져와 1시간마다 다시 만들고, GitHub
-webhook이 오면 바로 갱신합니다. 웹폰트는
-[public/fonts](public/fonts/README.md)에서 직접 제공합니다.
+홈의 프로젝트 문구와 링크는 `src/content/home-projects.ts`에서 관리합니다.
+웹폰트는 [public/fonts](public/fonts/README.md)에서 직접 제공합니다.
 
 ## 로컬 실행
 
@@ -60,10 +53,9 @@ Git 훅은 커밋 제목에 한글이 포함됐는지, 본문에 `- `로 시작�
 [`/hooks`](https://learn.chatgpt.com/docs/hooks)에서 검토하고 신뢰하도록
 설정하세요.
 
-[http://localhost:3100](http://localhost:3100)에서 확인합니다. 작업 현황을
-GitHub에서 받아 오려면 `.env.local`에 아래 값을 넣습니다. 비워 두면
-`src/content/activity-snapshot.ts`의 기록을 사용합니다. 화면에는 기준일과 조회
-실패 안내를 표시하지 않습니다.
+[http://localhost:3100](http://localhost:3100)에서 확인합니다. 홈은 GitHub
+활동을 조회하지 않으므로 별도 설정이 필요 없습니다. 아래 값은 기존 활동 수집
+코드와 웹훅에서 사용하는 `.env.local` 설정입니다.
 
 | 환경 변수               | 용도                                                                                           |
 | ----------------------- | ---------------------------------------------------------------------------------------------- |
@@ -75,7 +67,7 @@ GitHub에서 받아 오려면 `.env.local`에 아래 값을 넣습니다. 비워
 
 | 화면                  | 경로                                                                                       |
 | --------------------- | ------------------------------------------------------------------------------------------ |
-| 작업 현황(홈)         | `/`                                                                                        |
+| 홈                    | `/`, `/#home`, `/#projects`, `/#contact`                                                   |
 | 이력(프로젝트 작업실) | `/portfolio`                                                                               |
 | 프로젝트 상세         | `/work/emosave`, `/work/indian-bob`, `/work/farmfam-plus`, `/work/apc`, `/work/smart-farm` |
 | AI 활용 방식          | `/ai`                                                                                      |
@@ -121,10 +113,11 @@ pnpm check:perf         # 경로별 첫 로딩 JS 크기 예산 검사
 | [src/components](src/components/)                                | 공통 UI 컴포넌트                           |
 | [src/hooks](src/hooks/), [src/lib](src/lib/)                     | 브라우저 상태·입력 처리와 공통 로직        |
 | [src/content/site.ts](src/content/site.ts)                       | 소개·연락처·대표 사례·기술 스택            |
+| [src/content/home-projects.ts](src/content/home-projects.ts)     | 홈 프로젝트 설명·표지·링크                 |
 | [src/content/activity-topics.ts](src/content/activity-topics.ts) | 레포를 프로젝트 주제로 묶는 규칙·제외 목록 |
 | [src/content/projects](src/content/projects/)                    | 프로젝트 정보와 상세 본문                  |
 | [src/styles](src/styles/)                                        | 공통 스타일과 디자인 토큰                  |
-| [public/images](public/images/)                                  | 개념 이미지와 편집기 그림                  |
+| [public/images](public/images/)                                  | 홈 표지(`home/`)·개념 이미지·편집기 그림   |
 | [scripts](scripts/)                                              | 테스트와 검증 도구                         |
 | [.claude](.claude/)                                              | 에이전트 설정·진행표·검토 에이전트         |
 | [.codex](.codex/)                                                | Codex 에이전트 설정과 자동 서식 훅         |
