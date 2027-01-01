@@ -26,9 +26,10 @@ for (const path of paths) {
 
 if (files.length) {
   try {
+    const cli = join(root, 'node_modules/prettier/bin/prettier.cjs');
     execFileSync(
-      join(root, 'node_modules/.bin/prettier'),
-      ['--write', '--ignore-unknown', '--log-level', 'warn', ...files],
+      process.execPath,
+      [cli, '--write', '--ignore-unknown', '--log-level', 'warn', ...files],
       { cwd: root, stdio: ['ignore', 'ignore', 'pipe'] }
     );
   } catch (error) {

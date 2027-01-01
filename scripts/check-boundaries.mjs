@@ -12,7 +12,7 @@ import {
   rawTags,
 } from './boundaries/rules.mjs';
 
-const root = resolve(dirname(new URL(import.meta.url).pathname), '..');
+const root = resolve(import.meta.dirname, '..');
 const src = join(root, 'src');
 const scripts = join(root, 'scripts');
 
@@ -33,6 +33,7 @@ function walk(dir) {
   });
 }
 
+const pathFromRoot = (file) => relative(root, file).split(sep).join('/');
 const parts = (file) => relative(src, file).split(sep);
 
 function target(from, spec) {
@@ -58,14 +59,14 @@ function importsOf(file, scan) {
 const report = new Map();
 const add = (file, rule, list) => {
   if (!list.length) return;
-  const rel = relative(root, file);
+  const rel = pathFromRoot(file);
   if (!report.has(rel)) report.set(rel, []);
   for (const [line, msg] of list) report.get(rel).push({ rule, line, msg });
 };
 
 for (const file of [...walk(src), ...walk(scripts)]) {
   const text = readFileSync(file, 'utf8');
-  const rel = relative(root, file);
+  const rel = pathFromRoot(file);
   const isStyle = file.endsWith('.css');
   const scan = isStyle ? scanStyle(text) : scanScript(text);
   add(file, 'comment', comments(scan));
