@@ -110,6 +110,13 @@ comments, ≤200 lines per file, no string-literal enumerated props (use
 초점 위치가 있습니다. Work의 `detail`은 `/work/[slug]`로 연결합니다. Personal의
 `repo`는 공개 저장소가 있을 때만 표시합니다.
 
+`content/stories/<id>.ts`에 개요와 사례를 두고
+`sections/home/story-dialog.tsx`가 선택한 프로젝트와 공통 `ProjectReader`를
+불러옵니다. 홈에서 `/#<id>`로 상세를 공유할 수 있습니다. 다음 프로젝트는 현재
+기록을 교체합니다. APC 세 사례는 `ApcExample`에서 실행하고 나머지 사례는
+`StoryFrames`가 `public/images/stories/` 아래의 단계별 SVG와 설명을 함께
+바꿉니다.
+
 기존 `ActivityContainer`와 `ProjectPlaza`는 홈에서 사용하지 않습니다. 활동 수집
 코드의 `GITHUB_TOKEN`, `github-activity` 캐시 태그, 3600초 갱신 및
 `content/activity-snapshot.ts` 대체 경로는 유지합니다.
@@ -198,11 +205,12 @@ apps; they do not establish current backend availability or authorship of every
 feature. Emosave is also identified by its public Korean name, 분저장. App Store
 links are omitted until their direct availability is confirmed.
 
-상세 사례의 `#overview`에는 이력으로 돌아가기, 프로젝트명·기간·상태·서비스
-소개와 개념 이미지, 담당 역할·메타 정보·해당 스토어 링크가 있습니다. 이미지 바로
-아래에 재구성 캡션을 표시합니다. 담당 업무 카드와 목차 뒤에는 각 사례의 업무,
-관계·상호작용, 구현 사례, 해당하는 배운 점이 이어집니다. 다음 프로젝트 링크로
-이어서 탐색할 수 있습니다.
+회사 상세 `/work/[slug]`에서도 `ProjectReader`가 같은 표지와 구현 사례를
+표시합니다. 하단의 `CaseTechnical`은 기술 자료와 목차를 HTML에 포함합니다.
+`#technical`과 기존 자료의 앵커를 직접 열면 자료를 펼치고 해당 위치로
+이동합니다. `#overview`에는 상태, 담당 업무, 역할, 메타 정보와 해당 스토어
+링크가 있습니다. 이어지는 업무별 도식과 구현 설명에서 검증 범위를 확인할 수
+있습니다.
 
 - FarmFam+ `case.connections` compares group purchase and secret deal as
   separate sales paths. Work includes sales settings and order changes.
@@ -248,23 +256,24 @@ Rules:
   at all (`has()`). No TO WRITE text ever appears in the UI.
 - **Decisions:** Empty for all five projects, so no Decisions section renders
   anywhere.
-- **기간**은 이력과 사례 모두 `content/projects`에서 읽습니다. Emosave는
-  2022–2023, IndianBob은 2024–2025이며 다른 세 프로젝트는 “2025—2026 중
-  참여”입니다.
-- **연락처**는 `site.contact`에서 읽습니다. 홈의 연락 화면과 이력·상세·AI 활용의
+- **기간**은 이력의 `content/projects`와 상세의 `content/stories`에서 맞춰
+  관리합니다. Emosave는 2022–2023, IndianBob은 2024–2025이며 다른 세 프로젝트는
+  “2025—2026 중 참여”입니다.
+- **연락처**는 `site.contact`에서 읽습니다. 홈의 연락 화면과 이력·AI 활용의
   푸터에서 이메일과 GitHub 프로필에 접근할 수 있습니다.
 
 ## 4. Content → UI mapping
 
-| 데이터                                                                                    | 표시 위치                                 |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `homeProjects`                                                                            | 홈의 이미지 아코디언과 상세 대화상자      |
-| `summary`, `period`, `surfaces`, `visuals.home`                                           | 이력의 프로젝트 목록·선택 카드, 상세 소개 |
-| `layers`, `case.role`, `work`                                                             | 상세 페이지의 담당 업무와 구현 설명       |
-| `connections`, `relationMap`, `domains`, `monitoringFlow`, `controlExperiment`, `feature` | 해당 프로젝트 사례의 관계 및 동작 설명    |
-| `techNotes`, `currentState`                                                               | 구현 사례와 해당하는 배운 점              |
-| `stories[].description`                                                                   | 이력의 대표 구현 사례                     |
-| `home.features`                                                                           | 클래식 프리뷰의 서비스 기능 요약          |
+| 데이터                                                                                    | 표시 위치                              |
+| ----------------------------------------------------------------------------------------- | -------------------------------------- |
+| `homeProjects`                                                                            | 홈의 이미지 아코디언과 상세 대화상자   |
+| `story.summary`, `story.period`, `story.stack`, `story.cases`                             | 상세 개요와 업무별 체험                |
+| `summary`, `period`, `surfaces`, `visuals.home`                                           | 이력의 프로젝트 목록·선택 카드         |
+| `layers`, `case.role`, `work`                                                             | 상세 페이지의 담당 업무와 구현 설명    |
+| `connections`, `relationMap`, `domains`, `monitoringFlow`, `controlExperiment`, `feature` | 해당 프로젝트 사례의 관계 및 동작 설명 |
+| `techNotes`, `currentState`                                                               | 구현 사례와 해당하는 배운 점           |
+| `stories[].description`                                                                   | 이력의 대표 구현 사례                  |
+| `home.features`                                                                           | 클래식 프리뷰의 서비스 기능 요약       |
 
 Items from the content brief that were **not shown in the UI** because they are
 instructions to the writer, not visitor-facing text:
@@ -278,7 +287,8 @@ deployment. The LED control experiment remains a separate scope.
 ## 5. Motion (scroll-driven, CSS-variable based)
 
 홈은 휠·터치·키보드로 세 화면을 이동합니다. 소개의 달과 글자는 포인터에 반응하며
-모션 감소 설정에서는 정지합니다. 텍스트 선택 제한은 홈에만 적용합니다.
+모션 감소 설정에서는 정지합니다. 홈과 상세에서는 텍스트 선택을 제한합니다. 기술
+자료는 본문을 선택할 수 있습니다.
 
 이력의 프로젝트 선택은 수동입니다. AI 도식은 아홉 줄로 전체 경로를 표시합니다.
 각 카드는 1.5초간 강조하고 점은 숨깁니다. 점은 연결선을 따라 초당 90 CSS 픽셀로
@@ -294,15 +304,14 @@ deployment. The LED control experiment remains a separate scope.
 
 ## 6. Accessibility
 
-- One site banner per page, main includes h1, and a keyboard skip link targets
-  main.
+- 페이지마다 본문 바로가기 링크를 두고 주 제목은 본문에 둡니다.
 - Semantic headings: the page or project name is h1; sections are h2.
 - Status is never color-only: symbol plus text, and screen readers also read
   "(experiment)" / "(current)".
 - 홈 메뉴는 소개·프로젝트·연락으로 이동합니다. 프로젝트 표지는 키보드로 선택할
-  수 있습니다. 대화상자를 Escape나 닫기 버튼으로 닫으면 해당 표지로 초점이
-  돌아옵니다.
-- 이력·상세·AI 활용의 공통 헤더는 작업·이력·AI 활용 링크와 `aria-current`를
+  수 있습니다. 대화상자를 Escape나 목록 버튼으로 닫으면 마지막 표지로 초점이
+  돌아옵니다. 구현 사례 탭은 좌우 방향키와 Home, End를 지원합니다.
+- 이력·AI 활용의 공통 헤더는 작업·이력·AI 활용 링크와 `aria-current`를
   제공합니다.
 - 이력의 선택 버튼은 `aria-pressed`와 `aria-controls`로 연결한 소개 카드를
   갱신합니다.
@@ -325,17 +334,16 @@ deployment. The LED control experiment remains a separate scope.
   alternatives.
 - Smart Farm conditions: `button[aria-pressed]` chips; the drawing is
   `aria-hidden` and the panel states "▲ 설명 위치 · …" in text.
-- Contents derives its current group from document positions on scroll, resize,
-  hash changes and history restoration. The mobile disclosure closes on outside
-  pointer input, Escape, or when its static list returns into view.
+- 상세 화면의 목차는 스크롤과 크기 변경에 맞춰 현재 구간을 표시합니다. 기술 자료
+  안의 목차는 `groupsFor`에서 생성합니다.
 - Same-page hash links (Contents, note links, skip link) get the router's
   history state copied onto their new entry, so Back from another page returns
   to the right page instead of keeping the previous one.
 - Reveal hiding is enabled per mounted scene, so failed hydration keeps server
   content visible; print always shows reveal items, diagram lines and every tech
   note.
-- 이력과 상세의 개념 이미지에는 캡션을 표시하고, 사례 도식에는 재구성 안내를
-  유지합니다.
+- 이력의 개념 이미지에는 캡션을 표시하고 상세 체험에는 모의 실행 또는 동작
+  예시를 표시합니다.
 - 404는 한국어 문구와 홈 링크를 제공합니다.
 - 선택 패널의 상태는 버튼과 접근성 속성으로 전달합니다. 주요 조작 대상은 44×44px
   이상입니다.
@@ -359,7 +367,7 @@ deployment. The LED control experiment remains a separate scope.
 3. **연락처.** 이메일과 GitHub 프로필의 원본은 `content/site.ts`입니다. 홈의
    연락 화면에 두 아이콘으로 표시합니다.
 4. **탐색.** 공통 헤더에서 작업은 `/`, 이력은 `/portfolio`, AI 활용은
-   `/ai`입니다. 프로젝트 상세의 상위 메뉴는 이력입니다.
+   `/ai`입니다. 상세 상단의 Work와 Personal은 홈의 프로젝트 목록으로 돌아갑니다.
 
 5. **Fonts:** All three families are self-hosted from `public/fonts/`; see
    `public/fonts/README.md` for sources and licenses. Nothing is fetched from a
@@ -413,11 +421,11 @@ deployment. The LED control experiment remains a separate scope.
 390 · 744 · 1024 · 1440px에서 기본 및 선택 상태와 가로 모드를 확인합니다.
 
 - [ ] 휠·터치·키보드로 소개·프로젝트·연락을 이동하고 각 해시로 직접 진입
-- [ ] Work·Personal 각 다섯 표지에서 대화상자 열기, Escape와 닫기에서 초점 복귀
-- [ ] Work의 구현 사례 링크와 Personal의 공개 저장소 링크, 연락 아이콘 두 개
+- [ ] Work·Personal 각 다섯 표지에서 상세 열기, Escape와 뒤로가기에서 초점 복귀
+- [ ] 업무 행과 사례 탭 연결, 25개 체험과 초기화, 다음 프로젝트 이동 확인
+- [ ] Work의 기술 자료 앵커와 Personal의 공개 저장소 링크, 연락 아이콘 두 개
       확인
-- [ ] 모션 감소 설정에서 소개를 정지 상태로 읽고 다른 경로에서는 텍스트 선택
-      가능
+- [ ] 모션 감소 설정에서 홈 소개, 상세 진입·복귀와 사례 전환 확인
 - [ ] 이력의 프로젝트 선택·해시 복원과 사례 링크가 같은 프로젝트를 가리킴
 - [ ] AI 요청 유형을 선택하고, 전체 단계가 즉시 보이고 점이 일정한 속도로
       분기·합류·수정 후 처음으로 돌아오는지 확인. 모션 감소 상태에서도 전체

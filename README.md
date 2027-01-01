@@ -10,11 +10,11 @@ Flutter 앱·관리자 웹·서버 API와 기기 실험에서 맡은 업무를 �
 
 ## 주요 기능
 
-- **홈(`/`)**은 소개·프로젝트·연락 세 화면으로 구성됩니다. Work와 Personal에서
-  각각 다섯 프로젝트의 표지를 펼치고 설명을 읽을 수 있습니다. Work에서는 상세
-  보기로 해당 구현 사례를 읽을 수 있습니다. Personal에서는 공개 저장소가 있을
-  때만 GitHub 링크를 표시합니다. 연락 화면에는 이메일과 GitHub 프로필 링크가
-  있습니다.
+- **홈(`/`)**은 소개·프로젝트·연락 세 화면으로 구성됩니다. Work와 Personal의
+  표지를 열면 각 프로젝트에서 맡은 업무나 주요 기능을 살펴보고 구현 사례를
+  조작할 수 있습니다. 프로젝트 10건에 예시 25개가 있습니다. Work의 기술 자료는
+  기존 상세 주소에서 펼쳐지고, Personal은 공개 저장소가 있을 때만 GitHub 링크를
+  표시합니다. 연락 화면에는 이메일과 GitHub 프로필 링크가 있습니다.
 - **프로젝트 이력(`/portfolio`)**: 다섯 프로젝트를 선택해 서비스와 담당 업무를
   확인하고 구현 사례로 이동합니다.
 - **프로젝트별 구현 사례**: 담당 기능, 기능 간 연결, 구현 방식과 검증 범위를
@@ -33,7 +33,10 @@ Google Play 등록 페이지에서 확인할 수 있습니다.
 Next.js 15(App Router), React 19, TypeScript, Tailwind CSS v4, Three.js, GSAP를
 사용합니다. 별도 CMS 없이 `src/content`의 데이터로 페이지를 정적으로 생성합니다.
 홈의 프로젝트 문구와 링크는 `src/content/home-projects.ts`에서 관리합니다.
-웹폰트는 [public/fonts](public/fonts/README.md)에서 직접 제공합니다.
+상세는 `/#apc`, `/#tripdesk`처럼 프로젝트 ID로 공유합니다. 회사 프로젝트는
+`/work/[slug]`에서도 같은 개요와 사례를 읽을 수 있습니다. `#technical`이나 기존
+업무별 앵커를 붙이면 해당 기술 자료를 펼칩니다. 웹폰트는
+[public/fonts](public/fonts/README.md)에서 직접 제공합니다.
 
 ## 로컬 실행
 
@@ -114,6 +117,8 @@ pnpm check:perf         # 경로별 첫 로딩 JS 크기 예산 검사
 | [src/hooks](src/hooks/), [src/lib](src/lib/)                     | 브라우저 상태·입력 처리와 공통 로직        |
 | [src/content/site.ts](src/content/site.ts)                       | 소개·연락처·대표 사례·기술 스택            |
 | [src/content/home-projects.ts](src/content/home-projects.ts)     | 홈 프로젝트 설명·표지·링크                 |
+| [src/content/stories](src/content/stories/)                      | 상세 소개·구현 사례·체험별 안내            |
+| [public/images/stories](public/images/stories/)                  | 구현 사례의 단계별 예시 이미지             |
 | [src/content/activity-topics.ts](src/content/activity-topics.ts) | 레포를 프로젝트 주제로 묶는 규칙·제외 목록 |
 | [src/content/projects](src/content/projects/)                    | 프로젝트 정보와 상세 본문                  |
 | [src/styles](src/styles/)                                        | 공통 스타일과 디자인 토큰                  |

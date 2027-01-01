@@ -35,6 +35,9 @@ test('홈의 세 화면, 열 개의 표지와 연락 아이콘 연결', () => {
   assert.equal(contact.replace(/<[^>]*>/g, '').trim(), '');
 });
 
+const { homeProjects } = loadContent(
+  resolve(root, 'src/content/home-projects.ts')
+);
 const { getProjects, groupsFor } = loadContent(
   resolve(root, 'src/lib/content.ts')
 );
@@ -46,6 +49,40 @@ for (const project of getProjects()) {
     );
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(ids.length, new Set(ids).size, 'duplicate rendered ids');
+    const index = homeProjects.findIndex(
+      (p) => p.detail === '/work/' + project.slug
+    );
+    assert.ok(index >= 0);
+    const current = homeProjects[index];
+    const next = homeProjects[index + 1];
+    const { story } = loadContent(
+      resolve(root, 'src/content/stories', current.id + '.ts')
+    );
+    assert.equal([...html.matchAll(/<main\b/g)].length, 1);
+    assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
+    const title = html.match(/<h1\b[^>]*id="story-title"[^>]*>([^<]+)<\/h1>/);
+    assert.equal(title?.[1], current.title);
+    assert.match(html, /<details\b[^>]*id="technical"/);
+    assert.ok(html.includes('href="' + (next.detail ?? '/#' + next.id) + '"'));
+    assert.ok(html.includes('href="/#projects"'));
+    const tabs = [
+      ...html.matchAll(
+        /<button\b[^>]*aria-controls="story-stage"[^>]*>([^<]*)<\/button>/g
+      ),
+    ];
+    assert.deepEqual(
+      tabs.map((t) => t[1]),
+      story.cases.map((c) => c.tab)
+    );
+    for (const id of [
+      'story-front',
+      'story-scope',
+      'story-lab',
+      'story-stage',
+      'story-note',
+    ]) {
+      assert.ok(ids.includes(id), id);
+    }
     const targets = new Set(groupsFor(project).map((g) => g.id));
     const collect = (value) => {
       if (!value || typeof value !== 'object') return;

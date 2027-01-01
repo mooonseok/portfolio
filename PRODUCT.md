@@ -18,8 +18,9 @@ web
 
 박문석(Software Engineer, Flutter / Web / Backend)의 개인 포트폴리오다.
 홈(`/`)에서 소개, 프로젝트, 연락처를 차례로 볼 수 있다. Work와 Personal에 각각
-프로젝트 다섯 건이 있다. Work는 업무별 구현 사례로, Personal은 공개 저장소가
-있는 경우 GitHub로 연결된다. 이력 페이지(`/portfolio`)에서 5개
+프로젝트 다섯 건이 있다. 두 묶음 모두 프로젝트별 개요와 기능별 구현 사례를
+제공한다. Work에는 기존 기술 자료로 가는 링크가 있고, Personal은 공개 저장소가
+있는 네 프로젝트에서 GitHub로 연결된다. 이력 페이지(`/portfolio`)에서 5개
 프로젝트(FarmFam+, APC, Smart Farm, IndianBob, Emosave)의 서비스와 담당 범위를
 훑고, 프로젝트별 상세 페이지에서 기능 관계와 대표 구현 사례를 읽는다.
 
@@ -73,14 +74,17 @@ web
 
 - 홈에는 `Moonseok Park`, `풀스택 개발자 박문석`, `Mobile / Web / Backend`를
   표시한다. 홈 메뉴는 소개·프로젝트·연락이다.
-- 사이트 메타데이터에는 `PARK MOONSEOK`, `SOFTWARE ENGINEER`를 쓰고,
-  이력·상세·AI 활용의 공통 헤더에는 `mooonseok`을 표시한다.
+- 사이트 메타데이터에는 `PARK MOONSEOK`, `SOFTWARE ENGINEER`를 쓰고, 이력·AI
+  활용의 공통 헤더에는 `mooonseok`을 표시한다. 상세 상단에는 목록으로 돌아가는
+  링크와 현재 프로젝트의 목차가 있다.
 - 파비콘은 새김 초승달 이미지다(`src/app/favicon.ico`, `icon.png`,
   `apple-icon.png`).
 
 ## Evidence on Hand
 
-- 프로젝트 콘텐츠: `src/content/projects/<slug>.ts`, `<slug>-case.ts`.
+- 상세 콘텐츠와 체험 안내는 `src/content/stories/<id>.ts`에 있고 단계별 이미지는
+  `public/images/stories/`에 있다. 회사별 기술 자료는 `src/content/projects/`의
+  `<slug>.ts`, `<slug>-case.ts`에 있다.
 - 홈 표지는 `public/images/home/`에, 이력·상세의 개념 이미지는
   `public/images/projects/<project>/`에 있다.
 - 공개 앱 등록 페이지: 인디언밥, 분저장 Google Play 링크(README.md).
