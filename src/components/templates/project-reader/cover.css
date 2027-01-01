@@ -1,0 +1,144 @@
+:where([data-story-root]) #story-front {
+  min-height: 100svh;
+  position: relative;
+  display: grid;
+  grid-template-columns: 48.5fr 51.5fr;
+}
+:where([data-story-root]) .reader-print {
+  position: relative;
+  overflow: hidden;
+  background: #0c0c0c;
+}
+:where([data-story-root]) .reader-print:after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(#0005, transparent 30%);
+}
+:where([data-story-root]) [data-story-cover] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+:where([data-story-root]) .reader-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  min-width: 0;
+  padding: calc(var(--casebar) + 5svh) 5.7vw calc(var(--casebar) + 6svh) 6.2vw;
+}
+:where([data-story-root]) .byline,
+:where([data-story-root]) .reader-baseline span {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  color: #b9b7b1;
+  font-size: clamp(14px, 1.1vw, 21px);
+  font-weight: 480;
+  letter-spacing: -0.005em;
+}
+:where([data-story-root]) .byline {
+  color: var(--wheat);
+}
+:where([data-story-root]) .byline .separator {
+  width: 2em;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+:where([data-story-root]) #story-title {
+  font: 720 min(16.6vw, 27svh)/0.88 var(--sans);
+  letter-spacing: -0.053em;
+  margin: 0.105em 0 0.19em -0.038em;
+  color: #f3f0e9;
+}
+[data-story-root] .reader-title h2 {
+  font-size: clamp(24px, 2.35vw, 48px);
+  font-weight: 610;
+  letter-spacing: -0.044em;
+}
+:where([data-story-root]) .reader-title p,
+:where([data-story-root]) .lab-text > p,
+:where([data-story-root]) .scope-rows .row-copy {
+  line-height: 1.68;
+  color: #bdbcb6;
+  font-size: clamp(16px, 1.32vw, 26px);
+  letter-spacing: -0.016em;
+  font-weight: 410;
+}
+:where([data-story-root]) .reader-title p {
+  margin-top: 1.05em;
+  max-width: 24em;
+  text-wrap: pretty;
+}
+:where([data-story-root]) .reader-baseline {
+  position: absolute;
+  bottom: clamp(24px, 5.4svh, 68px);
+  left: 6.2vw;
+  right: 3.4vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+:where([data-story-root]) .reader-baseline span .separator {
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0.56;
+}
+:where([data-story-root]) .reader-ring {
+  width: clamp(46px, 4.1vw, 74px);
+  aspect-ratio: 1;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+  color: var(--cream);
+}
+:where([data-story-root]) .reader-ring svg {
+  width: 46%;
+  height: 46%;
+}
+:where([data-story-root]) #story-title {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+:where([data-story-root]) #story-title[data-other] {
+  font-size: min(var(--type-size, 6vw), 19.5svh);
+  letter-spacing: -0.064em;
+  line-height: 1.05;
+  margin: 0.28em 0 0.32em -0.04em;
+  word-break: keep-all;
+}
+:where([data-story-root]) #story-title[data-other='smart'] {
+  line-height: 0.92;
+}
+[data-story-root] .reader-name .byline {
+  min-height: 26px;
+}
+:where([data-story-root]) .story-source {
+  color: var(--wheat);
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.96em;
+}
+:where([data-story-root]) .story-source svg {
+  width: 15px;
+  height: 15px;
+}
+[data-story-root] .reader-baseline > span {
+  flex-wrap: wrap;
+  row-gap: 6px;
+  margin-right: 14px;
+}
+[data-story-root] .reader-baseline .reader-ring {
+  flex-shrink: 0;
+}
+[data-story-root] [data-story-cover] {
+  object-position: var(--portrait, 50% 56%);
+}
+[data-story-root] .byline {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}

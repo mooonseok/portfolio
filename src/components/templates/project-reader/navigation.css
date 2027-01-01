@@ -1,0 +1,139 @@
+:where([data-story-root]) [data-story-bar] {
+  height: var(--casebar);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(22px, 3.4vw, 84px);
+  gap: 3.4vw;
+  z-index: 12;
+  transition: background 0.28s;
+}
+:where([data-story-root]) [data-story-bar].solid {
+  background: #0c0c0c;
+}
+:where([data-story-root]) [data-story-bar] [data-exit],
+:where([data-story-root]) .reader-foot [data-exit] {
+  min-height: 44px;
+  gap: 14px;
+  font-weight: 580;
+  font-size: clamp(16px, 1.35vw, 24px);
+}
+:where([data-story-root]) [data-story-bar] [role='navigation'] {
+  margin-left: auto;
+  height: 100%;
+  display: flex;
+  gap: clamp(22px, 2.4vw, 58px);
+}
+:where([data-story-root]) [data-story-bar] [role='navigation'] button {
+  color: #aaa9a4;
+  position: relative;
+  font-weight: 530;
+  font-size: clamp(14px, 1.07vw, 20px);
+  white-space: nowrap;
+}
+:where([data-story-root]) [data-story-bar] [role='navigation'] [aria-current] {
+  color: var(--cream);
+}
+:where([data-story-root]) [data-story-bar] [role='navigation'] button:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(50% - 1.45em);
+  width: 4px;
+  height: 4px;
+  background: var(--wheat);
+  border-radius: 50%;
+  transition:
+    opacity 0.22s,
+    transform 0.32s var(--soft);
+  opacity: 0;
+  transform: scale(0.7);
+}
+:where([data-story-root])
+  [data-story-bar]
+  [role='navigation']
+  [aria-current]:after {
+  opacity: 1;
+  transform: none;
+}
+:where([data-story-root]) .case-moon {
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  color: var(--wheat);
+}
+:where([data-story-root]) .case-moon svg {
+  width: 32px;
+  height: 32px;
+}
+:where([data-story-root]) .paper-progress {
+  background: var(--wheat);
+  height: 1px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0.65;
+}
+:where([data-story-root]) .reader-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4.8svh 0;
+  margin: 0 var(--page-pad);
+  border-top: 1px solid var(--hair);
+}
+:where([data-story-root]) .reader-foot [data-exit] {
+  font-size: clamp(16px, 1.16vw, 22px);
+  font-weight: 500;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where([data-story-root]) [data-story-bar] button:hover,
+  :where([data-story-root]) [data-story-bar] [role='navigation'] button:hover,
+  :where([data-story-root]) .scope-rows button:hover,
+  :where([data-story-root]) .lab-tabs button:hover,
+  :where([data-story-root]) .reader-foot button:hover {
+    color: var(--wheat);
+  }
+  [data-story-root] [data-exit]:hover svg {
+    transform: translateY(5px);
+  }
+  :where([data-story-root]) .reader-ring:hover {
+    background: var(--cream);
+    color: #111 !important;
+  }
+  :where([data-story-root]) .reader-ring[data-jump='scope']:hover svg {
+    transform: translateY(3px);
+  }
+  :where([data-story-root]) .case-moon:hover svg {
+    transform: rotate(-22deg);
+  }
+  :where([data-story-root]) .scope-rows button:hover svg {
+    transform: rotate(90deg) translate(4px, -4px);
+  }
+}
+[data-story-root] .case-next {
+  margin-left: auto;
+  margin-right: 3.6vw;
+  display: flex;
+  gap: 13px;
+  min-height: 46px;
+  font-size: clamp(16px, 1.4vw, 26px);
+  font-weight: 590;
+}
+:where([data-story-root]) .case-next img {
+  height: clamp(36px, 3.6vw, 70px);
+  width: clamp(48px, 5.2vw, 98px);
+  border-radius: 2px;
+}
+:where([data-story-root]) .case-next:hover svg {
+  transform: translateY(4px);
+}
+[data-story-root] .reader-foot {
+  padding-block: 3.1svh;
+}

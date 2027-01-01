@@ -1,0 +1,141 @@
+dialog[data-story-root][open] {
+  position: fixed;
+  inset: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cream);
+  overflow: hidden;
+}
+dialog[data-story-root]::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+[data-story-root] {
+  --wheat: #ede0c3;
+  --hair: #ffffff2a;
+  --page-pad: 7.2vw;
+  --casebar: clamp(64px, 9svh, 92px);
+  --soft: cubic-bezier(0.23, 1, 0.32, 1);
+  --sans:
+    'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', Arial,
+    sans-serif;
+  --cream: #f1eee7;
+  --ground: #0c0c0c;
+  --ease: cubic-bezier(0.24, 0.72, 0.22, 1);
+  color: var(--cream);
+  font-size: 16px;
+
+  word-break: keep-all;
+  line-height: 1.4;
+  text-align: left;
+  font-family: var(--sans);
+  letter-spacing: -0.026em;
+  -webkit-font-smoothing: antialiased;
+}
+:where([data-story-root]) [data-story-paper] {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  outline: none;
+  background: #0c0c0c;
+  overflow-anchor: none;
+  scroll-padding-top: calc(var(--casebar) + 24px);
+}
+[data-story-root]
+  :where(
+    [data-story-bar],
+    #story-front,
+    #story-scope,
+    #story-lab,
+    .reader-foot,
+    .story-archive
+  ) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+main[data-story-root] {
+  position: relative;
+  background: var(--ground);
+}
+main[data-story-root] [data-story-paper] {
+  position: relative;
+  overflow: visible;
+}
+main[data-story-root] [data-story-bar] {
+  position: fixed;
+}
+:where([data-story-root]) :where(button, a):not(:where(#technical *)) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  cursor: pointer;
+  letter-spacing: inherit;
+}
+:where([data-story-root]) :where(button, a):focus-visible {
+  outline: 2px solid #f4d8a5;
+  outline-offset: 1px;
+}
+:where([data-story-root]) :where(img, svg):not(:where(#technical *)) {
+  pointer-events: none;
+  display: block;
+  flex: none;
+  object-fit: cover;
+}
+:where([data-story-root]) :where(button):not(:where(#technical *)) {
+  transition:
+    opacity 0.18s,
+    color 0.18s,
+    background-color 0.18s,
+    border-color 0.18s,
+    transform 0.25s var(--soft);
+}
+:where([data-story-root]) button:not(:where(#technical *)):active {
+  transform: scale(0.975);
+}
+:where([data-story-root]) :where(button) svg {
+  transition: transform 0.44s var(--soft);
+}
+:where([data-story-root])
+  :is(.reader-title, .scope-title, .lab-head, .lab-text)
+  :is(h2, h3) {
+  margin: 0;
+  letter-spacing: -0.055em;
+  line-height: 1.18;
+}
+:where([data-story-root]) :is(.scope-title, .lab-head) h2 {
+  font-size: clamp(40px, 4.5vw, 96px);
+  font-weight: 660;
+}
+:where([data-story-root]) :is([data-exit], .case-next, .story-archive) svg {
+  width: 24px;
+  height: 24px;
+}
+:where([data-story-root]) [data-exit] svg {
+  rotate: 90deg;
+}
+:where([data-story-root]) .case-next svg {
+  rotate: -90deg;
+}
+:where([data-story-root]) .reader-foot .reader-ring svg {
+  rotate: 180deg;
+}
+:where([data-story-root]) .story-archive {
+  display: flex;
+  padding-block: 2rem;
+  margin: 0 var(--page-pad);
+  border-top: 1px solid var(--hair);
+  font-size: clamp(21px, 2vw, 38px);
+  font-weight: 580;
+  justify-content: space-between;
+}
