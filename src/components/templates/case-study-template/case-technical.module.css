@@ -1,0 +1,97 @@
+.panel {
+  --color-paper: #0c0c0c;
+  --color-dark: #10100f;
+  --color-dark-2: #191918;
+  --color-tint: #201f1d;
+  --color-ink: #f1eee7;
+  --color-signal: #eee1c2;
+  --color-subtle: #c2bfb7;
+  --color-graphite: #b9b7b1;
+  --color-hairline: #45433f;
+  --ink: var(--color-ink);
+  --paper: var(--color-paper);
+  --dark: var(--color-dark);
+  --dark-2: var(--color-dark-2);
+  --tint: var(--color-tint);
+  --subtle: var(--color-subtle);
+  --graphite: var(--color-graphite);
+  --signal: var(--color-signal);
+  --hairline: var(--color-hairline);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.65;
+}
+
+.panel,
+.body [id] {
+  scroll-margin-top: calc(96px + env(safe-area-inset-top));
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: clamp(24px, 3vw, 48px);
+  margin-inline: var(--page-pad, 7.2vw);
+  font-size: clamp(23px, 2vw, 42px);
+  font-weight: 580;
+  letter-spacing: -0.04em;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+  cursor: pointer;
+}
+
+.heading::-webkit-details-marker {
+  display: none;
+}
+
+.heading::after {
+  display: block;
+  width: 22px;
+  height: 22px;
+  background:
+    linear-gradient(var(--signal), var(--signal)) center / 100% 1.5px no-repeat,
+    linear-gradient(var(--signal), var(--signal)) center / 1.5px 100% no-repeat;
+  content: '';
+}
+
+.panel[open] > .heading::after {
+  transform: rotate(45deg);
+}
+
+.body {
+  padding-bottom: clamp(56px, 8vw, 110px);
+}
+
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(18px, 3vw, 46px);
+  border-block: 1px solid var(--hairline);
+  margin-bottom: clamp(32px, 4vw, 64px);
+}
+
+.contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--signal);
+  font-size: clamp(15px, 1.12vw, 22px);
+  font-weight: 540;
+}
+
+.contents a:hover,
+.contents a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.overview {
+  max-width: 72em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heading::after {
+    transition: transform var(--dur-height) var(--ease);
+  }
+}
