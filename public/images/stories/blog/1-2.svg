@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="210" viewBox="0 0 380 210" role="img" aria-label="세 번째 이미지 요청 중단">
+<g stroke="none" fill="#eee1c2" stroke-linecap="round" stroke-linejoin="round" font-family="Pretendard Variable, Pretendard, Arial, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<text x="20" y="27" fill="#eee1c2" font-size="17" font-weight="580" text-anchor="start" letter-spacing="-.4">이미지 생성</text>
+<text x="360" y="27" fill="#a7a49c" font-size="16" font-weight="500" text-anchor="end" letter-spacing="-.4">예시 한도 2장</text>
+<rect x="19" y="47" width="104" height="88" fill="#292824" rx="4" stroke="#5e5b53" opacity="1"/>
+<rect x="24" y="52" width="94" height="78" fill="#9a674e" rx="0" stroke="none" opacity="1"/>
+<circle cx="89.8" cy="73.06" r="8.97" fill="#f2c68d" opacity="1"/>
+<path d="M24 100.36l31.02 -24.96 28.2 28.08 18.8 -14.82 15.98 17.16V130H24Z" fill="#644139" stroke="none" stroke-width="1.5" />
+<path d="M24 104.26l27.26 -9.36 37.6 20.28 29.14 -12.48V130H24Z" fill="#392c2a" stroke="none" stroke-width="1.5" />
+<text x="71" y="161" fill="#acd5be" font-size="16" font-weight="550" text-anchor="middle" letter-spacing="-.4">생성 완료</text>
+<rect x="138" y="47" width="104" height="88" fill="#292824" rx="4" stroke="#5e5b53" opacity="1"/>
+<rect x="143" y="52" width="94" height="78" fill="#647a81" rx="0" stroke="none" opacity="1"/>
+<circle cx="208.8" cy="73.06" r="8.97" fill="#ede5c0" opacity="1"/>
+<path d="M143 100.36l31.02 -24.96 28.2 28.08 18.8 -14.82 15.98 17.16V130H143Z" fill="#364e59" stroke="none" stroke-width="1.5" />
+<path d="M143 104.26l27.26 -9.36 37.6 20.28 29.14 -12.48V130H143Z" fill="#1c303b" stroke="none" stroke-width="1.5" />
+<text x="190" y="161" fill="#acd5be" font-size="16" font-weight="550" text-anchor="middle" letter-spacing="-.4">생성 완료</text>
+<rect x="257" y="47" width="104" height="88" fill="#332422" rx="4" stroke="#9d6554" opacity="1"/>
+<path d="M300 82l18 18m0-18-18 18" fill="none" stroke="#efad95" stroke-width="2.5" />
+<text x="309" y="161" fill="#efad95" font-size="16" font-weight="550" text-anchor="middle" letter-spacing="-.4">생성 중단</text>
+<rect x="19" y="181" width="342" height="5" fill="#403f39" rx="2" stroke="none" opacity="1"/>
+<rect x="19" y="181" width="342" height="5" fill="#eaba80" rx="2" stroke="none" opacity="1"/>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="210" viewBox="0 0 380 210" role="img" aria-label="관리자 화면의 항목을 가로로 나란히 보여 주는 예시">
+<g stroke="none" fill="#f3ecdc" stroke-linejoin="round" stroke-linecap="round" font-family="Pretendard Variable, Pretendard, Arial, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<rect x="21" y="23" width="338" height="165" fill="#222321" rx="9" stroke="#706e65" stroke-width="1"/>
+<rect x="28" y="30" width="324" height="151" fill="#131413" rx="5" stroke="none" stroke-width="1"/>
+<circle cx="41" cy="42" r="3" fill="#dba78e" stroke="none" stroke-width="1"/>
+<circle cx="52" cy="42" r="3" fill="#e5c68b" stroke="none" stroke-width="1"/>
+<circle cx="63" cy="42" r="3" fill="#a3d1c2" stroke="none" stroke-width="1"/>
+<path d="M29 54h322" stroke="#56564f" fill="none" stroke-width="1" />
+<text x="45" y="86" fill="#f3ecdc" font-size="18" text-anchor="start" font-weight="600">관리자</text>
+<g transform="translate(45 105)">
+<rect x="0" y="0" width="90" height="48" fill="#292c28" rx="4" stroke="#434840" stroke-width="1"/>
+<rect x="4" y="4" width="82" height="40" fill="#292c28" rx="2" stroke="none" stroke-width="1"/>
+<circle cx="14" cy="12" r="4" fill="#e5c68b" stroke="none" stroke-width="1"/>
+<rect x="24" y="10" width="40.5" height="4" fill="#8e8a7d" rx="2" stroke="none" stroke-width="1"/>
+<rect x="10" y="21" width="69" height="2" fill="#56564f" rx="1" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(145 105)">
+<rect x="0" y="0" width="90" height="48" fill="#292c28" rx="4" stroke="#434840" stroke-width="1"/>
+<rect x="4" y="4" width="82" height="40" fill="#292c28" rx="2" stroke="none" stroke-width="1"/>
+<circle cx="14" cy="12" r="4" fill="#a0bfce" stroke="none" stroke-width="1"/>
+<rect x="24" y="10" width="40.5" height="4" fill="#8e8a7d" rx="2" stroke="none" stroke-width="1"/>
+<rect x="10" y="21" width="69" height="2" fill="#56564f" rx="1" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(245 105)">
+<rect x="0" y="0" width="90" height="48" fill="#292c28" rx="4" stroke="#434840" stroke-width="1"/>
+<rect x="4" y="4" width="82" height="40" fill="#292c28" rx="2" stroke="none" stroke-width="1"/>
+<circle cx="14" cy="12" r="4" fill="#a3d1c2" stroke="none" stroke-width="1"/>
+<rect x="24" y="10" width="40.5" height="4" fill="#8e8a7d" rx="2" stroke="none" stroke-width="1"/>
+<rect x="10" y="21" width="69" height="2" fill="#56564f" rx="1" stroke="none" stroke-width="1"/>
+</g>
+<path d="M13 121H2m4-5 6 5-6 5M367 121h11m-4-5-6 5 6 5" stroke="#e5c68b" fill="none" stroke-width="1.4" />
+</g>
+</svg>
